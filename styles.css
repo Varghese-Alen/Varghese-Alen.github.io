@@ -668,6 +668,7 @@ body.is-home footer .fbar{max-width:800px;margin:0 auto}
 .ct-call{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-family:var(--font);font-weight:700;font-size:16px;line-height:1;transition:background .3s ease,color .3s ease}
 .ct-call i{font-style:normal}
 .ct-call:hover,.ct-call:focus-visible{background:var(--ink);color:var(--bg)}
+.ct-cal-ico{flex:none;width:20px;height:20px;margin-left:-4px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ct-else .links{list-style:none;display:block;max-width:none;margin:0;padding:0}
 .ct-else .links li{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--rule-2);font-family:var(--display);font-size:clamp(18px,2.4vw,24px)}
 .ct-else .links li:last-child{border-bottom:1px solid var(--rule-2)}
@@ -872,8 +873,9 @@ section.wrap.ab{padding-top:56px;padding-bottom:0;border-bottom:0}
 #top .copy .more-in{overflow:hidden;min-height:0}
 #top .copy .more-in>p:first-child{padding-top:1.4em}
 #top .copy .more .close{margin-top:1.4em}
-.more-btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 0;border-bottom:1px solid var(--ink-3);font-size:15px;color:var(--ink);transition:border-color .25s ease,color .25s ease}
-.more-btn i{font-style:normal;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.more-btn{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:10px 0;border-bottom:1px solid var(--ink-3);font-size:17px;color:var(--ink);transition:border-color .25s ease,color .25s ease}
+.more-btn i{display:inline-block;font-style:normal;font-size:21px;line-height:1;transition:transform .4s cubic-bezier(.2,.7,.2,1),color .25s ease}
+.more-btn:hover i,.more-btn:focus-visible i{color:var(--red);transform:translate(3px,-3px) rotate(-45deg)}
 .more-btn:hover{color:var(--red);border-bottom-color:var(--red)}
 .more-btn[aria-expanded="true"] i{transform:rotate(180deg)}
 .more-btn:focus-visible{outline:2px solid var(--red);outline-offset:4px}
