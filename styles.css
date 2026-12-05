@@ -498,17 +498,23 @@ body.is-home .topbar .bar{max-width:none;width:min(800px,calc(100% - 2 * var(--g
 .scene .cd{font-family:'DejaVu Sans Mono','Geist Mono',Menlo,Consolas,monospace}
 .scene .key{fill:rgba(var(--ink-rgb),.3);stroke:var(--ink);stroke-width:.6px}
 .scene .ring2{stroke:var(--ink);stroke-width:1.2px;opacity:.85}
-.scene .trunk{stroke:var(--ink);stroke-width:6.4px;stroke-linecap:round}
-.scene .trunk2{stroke:#6E6350;stroke-width:4px;stroke-linecap:round}
-.scene .br1{stroke:var(--ink);stroke-width:4.8px;stroke-linecap:round}
-.scene .br2{stroke:#6E6350;stroke-width:2.6px;stroke-linecap:round}
-.scene .tw1{stroke:var(--ink);stroke-width:3.4px;stroke-linecap:round}
-.scene .tw2{stroke:#6E6350;stroke-width:1.6px;stroke-linecap:round}
 .scene .blink{fill:var(--ink)}
-.scene .lf{stroke:var(--ink);stroke-width:1px}
-.scene .jh{fill:rgba(var(--ink-rgb),.35)}
-.scene .trk{fill:#5E5446}
-.scene .lf2{stroke:var(--ink);stroke-width:.7px;stroke-opacity:.8}
+/* flowering bonsai: thick S-curved trunk, cloud pads, white blossoms, glazed teal pot */
+.scene .bz-bk{fill:#6B4C37;stroke:var(--ink);stroke-width:.9px;stroke-linejoin:round}
+.scene .bz-hi{fill:#9A7556;opacity:.75}.scene .bz-dk{fill:#3E2B1F;opacity:.6}
+.scene .bz-gr{fill:none;stroke:#2E2017;stroke-width:.55px;stroke-linecap:round;opacity:.55}
+.scene .bz-l0{fill:#2C5220}
+.scene .bz-l1{fill:#3E7329}.scene .bz-l2{fill:#559A36}.scene .bz-l3{fill:#7DBE52}
+.scene .bz-lf{stroke:#1A3311;stroke-width:.3px;stroke-linejoin:round}
+.scene .bz-mr{fill:none;stroke:#D6EDB8;stroke-width:.25px;opacity:.55}
+.scene .bz-fl{fill:#FFFFFF;stroke:#A9A493;stroke-width:.28px}
+.scene .bz-fp{fill:#F8DDE6;stroke:#C29AA8;stroke-width:.28px}
+.scene .bz-fc{fill:#E8D36E}.scene .bz-bd{fill:#F3EEE2;stroke:#A9A493;stroke-width:.25px}
+.scene .bz-pot{fill:#2F6763}.scene .bz-potd{fill:#1E4543}
+.scene .bz-pl{fill:#5E9C93;opacity:.55}.scene .bz-pd{fill:#163533;opacity:.6}
+.scene .bz-rim{fill:#A9B3AE}
+.scene .bz-sh{fill:none;stroke:#E8F2EE;stroke-width:.7px;stroke-linecap:round;opacity:.35}
+.scene .bz-moss{fill:#5D6E2E}
 .scene .lkc{stroke:var(--ink);stroke-width:1px;opacity:.45;stroke-linecap:round}
 .scene .cab{stroke:var(--ink);stroke-width:1px;opacity:.55;stroke-linecap:round}
 @media (prefers-reduced-motion:no-preference){
