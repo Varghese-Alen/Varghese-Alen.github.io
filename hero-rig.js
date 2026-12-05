@@ -3,6 +3,8 @@
    - On load the arms bring both monitors down and turn the screens to face you.
    - Scrolling down folds them up and back; scrolling up brings them back.
    - Respects prefers-reduced-motion (monitors simply stay facing forward).
+   - Every frame it fires a 'rigprogress' event on the svg (0 = working pose,
+     1 = folded) that hero-lab.js uses to drive the standing desk.
    Load at the end of <body> (or with defer), after the scene markup.
    ========================================================= */
 (function(){
@@ -68,6 +70,8 @@
       var top=front?'m':'a';
       if(r.armTop!==top){r.armTop=top;if(front)r.g.appendChild(r.mnt);else r.g.appendChild(r.arm)}
     });
+    // share the progress so the standing desk (hero-lab.js) moves in step
+    svg.__rigP=p;svg.dispatchEvent(new CustomEvent('rigprogress',{detail:p}));
   }
   var rm=window.matchMedia?matchMedia('(prefers-reduced-motion:reduce)'):{matches:false};
   var p=0,v=0,intro=0,raf=0,last=0;
