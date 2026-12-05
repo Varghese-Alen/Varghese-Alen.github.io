@@ -1149,3 +1149,23 @@ main[data-page="about"] .ab-end{padding-left:calc((100% - var(--abg)) * 5 / 12 +
 .job-logo-gimli svg{width:20px;color:#000}
 @media (max-width:640px){.abt-p .job:has(.job-logo){grid-template-columns:minmax(0,1fr);gap:0}.abt-p .job-logo{height:44px;min-width:44px}.job-logo-gimli{width:44px!important}}
 .ab-tabs{margin-bottom:clamp(72px,8vw,120px)}
+/* space rover lab additions */
+.scene .gh{stroke:var(--ink);stroke-width:.8px;stroke-dasharray:2 1.6;opacity:.6;stroke-linecap:round;stroke-linejoin:round}
+.scene .gh2{opacity:.3}
+.scene .hl{stroke-width:1.4px}
+.scene .sel{stroke:var(--ink);stroke-width:.9px;stroke-dasharray:2 1.4;fill:rgba(var(--ink-rgb),.06)}
+.scene .op6{opacity:.65}
+.scene .thin .k{stroke-width:.8px}.scene .thin .k.m{stroke-width:1.05px}.scene .thin .t{stroke-width:.6px}.scene .thin .led{stroke-width:1.2px}
+.scene .trc{stroke:var(--ink);stroke-width:.75px;opacity:.75;stroke-linecap:round;stroke-linejoin:round}
+.scene .trc.pwr{stroke-width:2.2px;opacity:.6}
+.scene .trc.net{stroke-width:1.1px;opacity:1}
+.scene .pour{fill:url(#mesh)}
+.scene .thin .flow{stroke-width:.7px}
+.scene .slice{stroke:var(--ink);stroke-width:1px;fill:rgba(var(--ink-rgb),.12)}
+.scene .beam{stroke:var(--ink);stroke-width:1px;stroke-linecap:round}
+.scene .beamg{stroke:rgba(var(--ink-rgb),.22);stroke-width:4px;stroke-linecap:round}
+.scene .glow2{fill:rgba(var(--ink-rgb),.55)}
+.scene .fan2{fill:rgba(var(--ink-rgb),.1);stroke:var(--ink);stroke-width:.7px;stroke-dasharray:1.6 1.6;opacity:.8}
+.scene .hudp{fill:rgba(var(--ink-rgb),.05);stroke:var(--ink);stroke-width:.8px;stroke-dasharray:3 1.5;opacity:.9}
+.scene .hb{stroke:var(--ink);stroke-width:2px;stroke-linecap:round}
+.scene .holo .gh{opacity:.5}
