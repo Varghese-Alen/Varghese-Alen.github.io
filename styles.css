@@ -1166,6 +1166,6 @@ main[data-page="about"] .ab-end{padding-left:calc((100% - var(--abg)) * 5 / 12 +
 .scene .beamg{stroke:rgba(var(--ink-rgb),.22);stroke-width:4px;stroke-linecap:round}
 .scene .glow2{fill:rgba(var(--ink-rgb),.55)}
 .scene .fan2{fill:rgba(var(--ink-rgb),.1);stroke:var(--ink);stroke-width:.7px;stroke-dasharray:1.6 1.6;opacity:.8}
-.scene .hudp{fill:rgba(var(--ink-rgb),.05);stroke:var(--ink);stroke-width:.8px;stroke-dasharray:3 1.5;opacity:.9}
+.scene .hb2{stroke:var(--ink);stroke-width:1.4px;stroke-linecap:round}
 .scene .hb{stroke:var(--ink);stroke-width:2px;stroke-linecap:round}
 .scene .holo .gh{opacity:.5}
