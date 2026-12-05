@@ -4,7 +4,7 @@
      telescoping legs; the handset shows the height. Click the handset to
      toggle sit / stand yourself.
    - Ring printer: two laser heads print the rover layer by layer inside its
-     hologram, while an arm scans the part. HUD shows progress.
+     hologram, while an arm scans the part. The display on the ring shows progress.
    - Right monitor, multibody pane: the rocker-bogie drives over a rock.
    - Respects prefers-reduced-motion (a still frame is drawn instead) and
      pauses while the scene is off screen or the tab is hidden.
@@ -77,7 +77,7 @@
     var pc=Math.round(p*100);
     setT(pct,printing?pc+'%':'DONE');setT(pct2,pc+'%');
     setT(lay,printing?'LAYER '+Math.round(p*640)+'/640':'SCAN + TEST');
-    if(bar)bar.setAttribute('d','M605,96.6 L'+f(605+40*p)+','+f(96.6-3.2*p));
+    if(bar)bar.setAttribute('d','M704,83.4 H'+f(704+36*p));
     if(bar2)bar2.setAttribute('d','M656,273.6 H'+f(656+12*p));
     // inspection arm: shoulder S, elbow E, wrist W; scanner aims at the part
     var Sx=778,Sy=246,L1=40,L2=30,Wx=752+9*Math.sin(t/2600),Wy=197+6*Math.sin(t/1700+.8);
