@@ -1,8 +1,9 @@
 /* =========================================================
    Hero workbench scene: rover lab motion
    - Standing desk: the top (and everything on it) rises and lowers on
-     telescoping legs; the handset shows the height. Click the handset to
-     toggle sit / stand yourself.
+     telescoping legs in step with the monitor arms: it comes down with them
+     on load and rises to standing as you scroll and they fold away. The
+     handset shows the height.
    - Ring printer: two laser heads print the rover layer by layer inside its
      hologram, while an arm scans the part. The display on the ring shows progress.
    - Right monitor, multibody pane: the rocker-bogie drives over a rock.
@@ -21,29 +22,24 @@
   function setC(e,x,y){if(e){e.setAttribute('cx',f(x));e.setAttribute('cy',f(y))}}
   function setT(e,s){if(e&&e.textContent!==s)e.textContent=s}
 
-  /* ---------- standing desk ---------- */
-  var LIFT=24,lifts=[$('lift-back'),$('lift-top')],dh=$('desk-h'),pad=$('desk-pad'),up=$('desk-up'),dn=$('desk-dn');
-  var desk={h:0,from:0,to:0,t0:0,dur:3200,hold:4200,next:0,manual:0};
-  function deskGo(to,now){desk.from=desk.h;desk.to=to;desk.t0=now;desk.dur=3200*Math.max(Math.abs(to-desk.h),.15)}
-  var lastY=null;
+  /* ---------- standing desk: follows the monitor arms (hero-rig.js) ---------- */
+  var LIFT=24,lifts=[$('lift-back'),$('lift-top')],dh=$('desk-h'),up=$('desk-up'),dn=$('desk-dn');
+  var lastY=null,lastH=0,lastMove=0;
   function deskDraw(h){
+    h=cl(h,0,1);
     var y=-f(h*LIFT);if(y===lastY)return;lastY=y;
     lifts.forEach(function(g){if(g)g.setAttribute('transform','translate(0 '+y+')')});
     setT(dh,(72+h*38).toFixed(1));
   }
-  function deskTick(now){
-    if(desk.t0){
-      var k=cl((now-desk.t0)/desk.dur,0,1);desk.h=desk.from+(desk.to-desk.from)*ez(k);
-      var moving=k<1,goingUp=desk.to>desk.from;
-      if(up)up.style.opacity=moving&&goingUp&&(now/220|0)%2?'.35':'1';
-      if(dn)dn.style.opacity=moving&&!goingUp&&(now/220|0)%2?'.35':'1';
-      if(!moving){desk.t0=0;desk.next=now+(desk.manual>now?desk.manual-now:(desk.to?5600:4200))}
-    }else if(!desk.next)desk.next=now+desk.hold;
-    else if(now>=desk.next){desk.next=0;deskGo(desk.h>.5?0:1,now)}
-    deskDraw(desk.h);
+  function deskFollow(h){
+    var now=performance.now(),d=h-lastH;lastH=h;
+    if(Math.abs(d)>.0005)lastMove=now;
+    var moving=now-lastMove<120,blink=moving&&(now/220|0)%2;
+    if(up)up.style.opacity=moving&&d>0&&blink?'.35':'1';
+    if(dn)dn.style.opacity=moving&&d<0&&blink?'.35':'1';
+    deskDraw(h);
   }
-  if(pad)pad.addEventListener('click',function(){
-    var now=performance.now();desk.manual=now+14000;deskGo(desk.to>.5||(!desk.t0&&desk.h>.5)?0:1,now);kick()});
+  svg.addEventListener('rigprogress',function(e){deskFollow(e.detail)});
 
   /* ---------- ring printer ---------- */
   var PR={cx:708,cy:170,R:74,r:66,py:252,rx:670.5,rs:.88,H:70};
@@ -119,11 +115,10 @@
   /* ---------- loop ---------- */
   var rm=window.matchMedia?matchMedia('(prefers-reduced-motion:reduce)'):{matches:false};
   var raf=0,vis=true,start=0;
-  function still(){desk.h=0;desk.t0=0;deskDraw(0);printerDraw(5200,PRINT*.64);mbdDraw(32);mbdDot(32)}
+  function still(){deskDraw(svg.__rigP||0);printerDraw(5200,PRINT*.64);mbdDraw(32);mbdDot(32)}
   function frame(now){
     raf=0;if(!vis||document.hidden||rm.matches)return;
     if(!start)start=now;var t=now-start;
-    deskTick(now);
     printerDraw(t,t%CYCLE);
     var xr=-28+((t/9500)%1)*100;mbdDraw(xr);mbdDot(xr);
     raf=requestAnimationFrame(frame);
