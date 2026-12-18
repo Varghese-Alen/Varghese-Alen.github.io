@@ -75,7 +75,7 @@
   (function(){var bs=document.querySelectorAll('.pfilter button'),cs=document.querySelectorAll('.pc'),ct=document.getElementById('pcount');
     function pick(b){var f=b.dataset.f,n=0;
       bs.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});
-      cs.forEach(function(c){var show=c.dataset.tags.split(' ').indexOf(f)>-1;c.classList.toggle('hide',!show);if(show)n++});
+      cs.forEach(function(c){var show=f==='all'||c.dataset.tags.split(' ').indexOf(f)>-1;c.classList.toggle('hide',!show);if(show)n++});
       if(ct)ct.textContent=n+(n===1?' project':' projects')}
     bs.forEach(function(b){b.addEventListener('click',function(){pick(b)})});
     if(bs.length)pick(bs[0])})();
