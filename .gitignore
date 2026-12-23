@@ -22,8 +22,6 @@
 !/sitemap.xml
 
 # Private settings, credentials and temporary material
-# AGENTS.md holds private site notes for opencode: keep it on this computer only.
-AGENTS.md
 .env
 .env.*
 *.pem
@@ -71,11 +69,3 @@ pnpm-debug.log*
 *.swp
 *.swo
 *~
-.opencode/
-opencode/
-.antigravity/
-Antigravity/
-.claude/
-.cursor/
-.aider*
-.continue/
