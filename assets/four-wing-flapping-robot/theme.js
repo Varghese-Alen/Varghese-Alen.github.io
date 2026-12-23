@@ -38,13 +38,12 @@
   document.addEventListener('visibilitychange',function(){if(document.hidden)document.querySelectorAll('#art-four-wing-flapping-robot video').forEach(function(v){v.pause()})});
   apply();
 })();
-/* Autoplay the linkage motion, muted and looping, while at least half of it is on screen.
+/* Autoplay each clip, muted and looping, while at least half of it is on screen.
    It never autoplays for visitors who prefer reduced motion, and once a visitor pauses,
    or plays it themselves, it stays under their control. */
 (function(){
   'use strict';
-  var video=document.querySelector('#art-four-wing-flapping-robot video');
-  if(!video)return;
+  document.querySelectorAll('#art-four-wing-flapping-robot video').forEach(function(video){
   var article=video.closest('article');
   var reduced=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
   var enough=false,blocked=false,userControl=false,ours=0;
@@ -76,4 +75,5 @@
   document.addEventListener('visibilitychange',update);
   video.addEventListener('loadedmetadata',update);
   if(reduced.addEventListener)reduced.addEventListener('change',update);else if(reduced.addListener)reduced.addListener(update);
+  });
 })();
