@@ -1,0 +1,28 @@
+/* Handheld desk vacuum. Uses only the site's own colour and font variables. */
+.dv-study .dv-hero{grid-column:1/13;margin:0 0 34px}
+.dv-study section+section{margin-top:64px}
+.dv-study figure{margin:34px 0 38px}
+.dv-study figure img{display:block;width:100%;height:auto;border-radius:var(--radius,6px);background:var(--bg)}
+.dv-study figcaption{display:grid;grid-template-columns:50px minmax(0,1fr);gap:14px;margin-top:12px;font-size:13px;line-height:1.55;color:var(--ink-2)}
+.dv-study figcaption>span:first-child{font-family:var(--mono);font-size:11px;color:var(--ink);padding-top:2px;white-space:nowrap}
+.dv-study .dv-note{font-size:14px;color:var(--ink-2);margin:0 0 40px}
+.dv-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.dv-pair figure{margin:20px 0 34px;min-width:0}
+.dv-steps{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.dv-steps button{font-family:var(--mono);font-size:12px;line-height:1;color:var(--ink-2);background:transparent;border:1px solid var(--rule-2);border-radius:999px;padding:12px 16px;min-height:44px;cursor:pointer;transition:color .2s,border-color .2s,background-color .2s}
+.dv-steps button:hover{color:var(--ink);border-color:var(--ink-3)}
+.dv-steps button[aria-selected="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.dv-steps button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.dv-view{margin-top:18px}
+.dv-view figure{margin:0 0 38px}
+.dv-view [hidden]{display:none}
+.dv-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:30px 0 34px;padding:0;list-style:none}
+.prose .dv-facts{margin:30px 0 34px}
+.prose .dv-facts li+li{margin-top:0}
+.dv-facts li{border-top:2px solid var(--ink);padding-top:12px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.dv-facts b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.15;color:var(--ink);margin-bottom:6px}
+.dv-files a{display:inline-block;margin:0 22px 10px 0}
+.dv-card .plate{background:var(--bg)}
+.dv-card img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+@media(max-width:640px){.dv-pair{grid-template-columns:minmax(0,1fr)}.dv-facts{grid-template-columns:minmax(0,1fr);gap:18px}.dv-study figcaption{grid-template-columns:42px minmax(0,1fr);gap:10px}.dv-study .data{min-width:0}}
+@media(prefers-reduced-motion:reduce){.dv-steps button{transition:none}}
