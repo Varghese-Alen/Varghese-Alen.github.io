@@ -26,8 +26,8 @@
   var calm=window.matchMedia('(prefers-reduced-motion: reduce)');
   var seen=new IntersectionObserver(function(list){
     list.forEach(function(e){
-      var v=e.target;
-      if(e.isIntersecting&&e.intersectionRatio>=0.5){
+      var v=e.target;v._near=e.isIntersecting&&e.intersectionRatio>=0.5;
+      if(v._near){
         if(v.paused&&!v._stopped&&!calm.matches){var p=v.play();if(p&&p.catch)p.catch(function(){})}
       }else if(!v.paused){v._byPage=true;v.pause()}
     });
@@ -38,4 +38,11 @@
     v.addEventListener('play',function(){v._stopped=false});
     seen.observe(v);
   });
+  /* The light and dark switch loads the other version of each clip, so carry on, except where the visitor paused. */
+  new MutationObserver(function(){
+    clips.forEach(function(v){
+      var was=v._stopped;
+      setTimeout(function(){v._stopped=was;if(v.paused&&v._near&&!was&&!calm.matches){var p=v.play();if(p&&p.catch)p.catch(function(){})}},200);
+    });
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();
