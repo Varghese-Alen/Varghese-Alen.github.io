@@ -16,3 +16,26 @@
   });
   show(0);
 })();
+
+/* The simulation clips play while they are in view. They stay still for visitors who asked for less motion,
+   and a clip the visitor paused stays paused. */
+(function(){
+  'use strict';
+  var clips=[].slice.call(document.querySelectorAll('.dv-clip video'));
+  if(!clips.length||!('IntersectionObserver' in window))return;
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var seen=new IntersectionObserver(function(list){
+    list.forEach(function(e){
+      var v=e.target;
+      if(e.isIntersecting&&e.intersectionRatio>=0.5){
+        if(v.paused&&!v._stopped&&!calm.matches){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+      }else if(!v.paused){v._byPage=true;v.pause()}
+    });
+  },{threshold:[0,0.5]});
+  clips.forEach(function(v){
+    v.muted=true;
+    v.addEventListener('pause',function(){if(v._byPage)v._byPage=false;else v._stopped=true});
+    v.addEventListener('play',function(){v._stopped=false});
+    seen.observe(v);
+  });
+})();
