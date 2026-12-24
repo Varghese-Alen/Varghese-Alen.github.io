@@ -7,12 +7,15 @@
     var tgt=document.getElementById(h.replace('#',''));
     var study=tgt&&tgt.closest('#art-four-wing-flapping-robot');
     if(study){pages.forEach(function(p){p.classList.remove('open')});arts.forEach(function(a){a.classList.toggle('open',a===study)});document.body.classList.remove('is-home','is-contact');navs.forEach(function(a){a.classList.toggle('on',a.dataset.nav==='projects')});document.title='Four wing flapping robot · '+baseTitle;requestAnimationFrame(function(){tgt.focus({preventScroll:true});tgt.scrollIntoView()});return;}
+    var paper=tgt&&tgt.closest('.rs-art:not(.open)');
+    if(paper){pages.forEach(function(p){p.classList.remove('open')});arts.forEach(function(a){a.classList.toggle('open',a===paper)});document.body.classList.remove('is-home','is-contact');navs.forEach(function(a){a.classList.toggle('on',a.dataset.nav==='research')});document.title=paper.querySelector('h1').textContent.trim()+' · '+baseTitle;requestAnimationFrame(function(){tgt.scrollIntoView()});return;}
     if(tgt&&tgt.closest('article.art.open')){tgt.scrollIntoView();return;}
     var name='home',slug=null;
     if(h.indexOf('#/project/')===0){slug=h.slice(10).split('/')[0];name='projects';}
+    else if(h.indexOf('#/research/')===0&&h.length>11){slug=h.slice(11).split('/')[0];name='research';if(!document.querySelector('.rs-art[data-slug="'+slug+'"]'))slug=null;}
     else if(h.length>2){name=h.slice(2).replace(/\/$/,'');}
     var sub=null;if(!slug&&name.indexOf('/')>0){sub=name.split('/')[1];name=name.split('/')[0];}
-    var known=['home','projects','blogs','about','contact'];
+    var known=['home','projects','research','blogs','about','contact'];
     if(known.indexOf(name)<0)name='home';
     pages.forEach(function(p){p.classList.toggle('open',!slug&&p.dataset.page===name)});
     document.body.classList.toggle('is-home',!slug&&name==='home');
@@ -22,7 +25,7 @@
     navs.forEach(function(a){a.classList.toggle('on',a.dataset.nav===name)});
     window.scrollTo(0,0);
     /* a tab title for every page: the project name on project pages, the page name elsewhere */
-    var pageTitles={projects:'Projects',blogs:'Blogs',about:'About',contact:'Contact'};
+    var pageTitles={projects:'Projects',research:'Research',blogs:'Blogs',about:'About',contact:'Contact'};
     if(slug){var heading=document.querySelector('article.art[data-slug="'+slug+'"] h1');document.title=(heading?heading.textContent.trim()+' · ':'')+baseTitle;}
     else document.title=pageTitles[name]?pageTitles[name]+' · '+baseTitle:baseTitle;
     document.querySelectorAll('.flapper-study video').forEach(function(v){if(!v.closest('.art.open'))v.pause()});
@@ -106,13 +109,16 @@
         var row=document.createElement('div');row.className='pv-card';var im=c.querySelector('img');if(im){var i2=im.cloneNode(true);row.appendChild(i2)}
         var box=document.createElement('div');box.appendChild(txt('b','',(c.querySelector('.pc-t')||{}).textContent||''));
         box.appendChild(txt('span','',[].slice.call(c.querySelectorAll('.pc-top time, .pc-top span')).map(function(x){return x.textContent}).join(' · ')));row.appendChild(box);p.appendChild(row)});
-      var b=mk('blogs','03 · Blogs');
+      var rs=mk('research','03 · Research');
+      [].slice.call(document.querySelectorAll('main[data-page="research"] .rs-paper')).slice(0,1).forEach(function(c){var row=document.createElement('div');row.className='pv-card';var im=c.querySelector('img');if(im)row.appendChild(im.cloneNode(true));var box=document.createElement('div');box.appendChild(txt('b','',(c.querySelector('h2')||{}).textContent.split('?')[0]+'?'));box.appendChild(txt('span','','Paper · In review'));row.appendChild(box);rs.appendChild(row)});
+      [].slice.call(document.querySelectorAll('.rs-log li')).slice(0,2).forEach(function(l){var r=document.createElement('div');r.className='pv-row';r.appendChild(txt('i','',l.querySelector('time').textContent.slice(0,6)));r.appendChild(txt('b','',l.querySelector('b').textContent));rs.appendChild(r)});
+      var b=mk('blogs','04 · Blogs');
       REL.filter(function(x){return x.kind==='Blog'}).sort(function(x,y){return x.k<y.k?1:-1}).slice(0,2).forEach(function(x){var r=document.createElement('div');r.className='pv-row';r.appendChild(txt('i','',x.d));r.appendChild(txt('b','',x.t));b.appendChild(r)});
-      var ab=mk('about','04 · About');
+      var ab=mk('about','05 · About');
       var sp=document.querySelectorAll('main[data-page="about"] [data-teaser]');
       if(sp[0]){var r=document.createElement('div');r.className='pv-row';r.appendChild(txt('b','',sp[0].textContent||''));ab.appendChild(r)}
       if(sp[1])ab.appendChild(txt('p','pv-t',sp[1].textContent||''));
-      var c=mk('contact','05 · Contact');
+      var c=mk('contact','06 · Contact');
       [].slice.call(document.querySelectorAll('main[data-page="contact"] .ct-mail, main[data-page="contact"] .links li a')).forEach(function(l){var r=document.createElement('div');r.className='pv-row sm';r.appendChild(txt('b','',l.textContent||''));c.appendChild(r)});
     })();
     var curKey='home';
