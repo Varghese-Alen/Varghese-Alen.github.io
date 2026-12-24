@@ -15,29 +15,52 @@
 @media(prefers-reduced-motion:reduce){.bg-tabs button{transition:none}}
 .bg-name{text-transform:none}
 /* links to the details: big on purpose, so nobody misses that there is more */
-.bg-index{margin:0 0 72px}
-.prose .bg-index h2{display:block;margin:0 0 10px;font-size:clamp(32px,4vw,44px);line-height:1.15}
-.bg-index ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.prose .bg-index ul{margin:24px 0 0}
-.prose .bg-index li,.prose .bg-index li+li{margin:0}
-.bg-index a{position:relative;display:block;height:100%;padding:18px 48px 18px 20px;text-decoration:none;color:var(--ink);background:var(--surface);border:0;border-radius:var(--radius);transition:background-color .2s,color .2s}
-.bg-index b{display:block;font-weight:700;font-size:20px;line-height:1.3}
-.bg-index span{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--ink-2)}
-.bg-index a::after,.bg-more a::after{content:"\2192";font-weight:700;font-size:22px;line-height:1}
-.bg-index a::after{position:absolute;right:18px;top:20px}
-.bg-index a:hover,.bg-index a:focus-visible{background:var(--ink);color:var(--bg)}
-.bg-index a:hover span,.bg-index a:focus-visible span{color:inherit}
+.bg-show{margin:8px 0 72px;border-radius:var(--radius);overflow:hidden;background:var(--ink);color:var(--bg)}
+.bg-film{position:relative}
+.bg-film video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.bg-cover{position:absolute;inset:0}
+.bg-pin{position:absolute;transform:translate(-50%,calc(-100% - 6px)) scale(.8);opacity:0;visibility:hidden;padding:10px 16px;border-radius:999px;background:var(--rouge);color:var(--band-ink);font-weight:700;font-size:16px;line-height:1.2;white-space:nowrap;text-decoration:none;transition:opacity .35s,transform .35s,visibility .35s}
+.bg-film.apart .bg-pin{opacity:1;visibility:visible;transform:translate(-50%,calc(-100% - 9px))}
+.bg-pin::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--rouge);border-bottom:0}
+.bg-pin:hover,.bg-pin:focus-visible{outline:2px solid var(--band-ink)}
+.bg-pause{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--rouge);color:var(--band-ink);font:700 14px var(--font);cursor:pointer}
+.bg-pause:focus-visible{outline:2px solid var(--band-ink);outline-offset:2px}
+.bg-call{display:flex;align-items:center;justify-content:space-between;gap:20px 48px;padding:30px 34px}
+.bg-call h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.12}
+.bg-call p{margin:8px 0 0;font-size:17px;line-height:1.5;max-width:52ch}
+.bg-go{flex:none;display:flex;align-items:center;gap:16px;padding:20px 28px;border-radius:var(--radius);background:var(--bg);color:var(--ink);font-weight:700;font-size:21px;line-height:1.2;text-decoration:none}
+.bg-go::after{animation:bg-nudge 1.6s ease-in-out infinite}
+.bg-go:focus-visible{outline:2px solid var(--bg);outline-offset:4px}
+.bg-go::after,.bg-more a::after{content:"\2192";font-weight:700;font-size:22px;line-height:1}
+@keyframes bg-nudge{0%,100%{transform:none}50%{transform:translateX(9px)}}
+/* the page with all the details */
+.bg-all h1{margin:0 0 12px}
+.bg-allp{margin:0;font-size:19px;line-height:1.5;color:var(--body);max-width:60ch}
+.bg-all ul{list-style:none;margin:36px 0 48px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bg-all li{animation:bg-rise .5s ease-out both;animation-delay:calc(var(--i)*45ms)}
+@keyframes bg-rise{from{opacity:0;transform:translateY(22px)}}
+.bg-all li a{display:block;height:100%;padding:0 0 18px;background:var(--surface);color:var(--ink);border-radius:var(--radius);overflow:hidden;text-decoration:none;transition:background-color .2s,color .2s}
+.bg-pic{display:block;overflow:hidden;margin:0 0 16px}
+.bg-pic img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease-out}
+.bg-all li a:hover img,.bg-all li a:focus-visible img{transform:scale(1.07)}
+.bg-all li b{display:block;padding:0 18px;font-size:21px;line-height:1.25}
+.bg-all li b::after{content:"\2192";margin-left:10px}
+.bg-all li b+span{display:block;padding:5px 18px 0;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.bg-all li a:hover,.bg-all li a:focus-visible{background:var(--ink);color:var(--bg)}
+.bg-all li a:hover b+span,.bg-all li a:focus-visible b+span{color:inherit}
 .prose .bg-more{margin:26px 0 0;max-width:none}
 .prose .bg-more+.bg-more{margin-top:10px}
 .prose .bg-more a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 22px;background:var(--ink);color:var(--bg);border:0;border-radius:var(--radius);font-weight:700;font-size:19px;line-height:1.3;text-decoration:none}
 .bg-more a::after{transition:transform .2s}
 .bg-more a:hover::after{transform:translateX(5px)}
-.bg-index a:focus-visible,.prose .bg-more a:focus-visible,.bg-read a:focus-visible,.bg-read select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bg-all a:focus-visible,.prose .bg-more a:focus-visible,.bg-read a:focus-visible,.bg-read select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* a chapter, opened inside the project page */
-.bg-study.reading>.back,.bg-study.reading>.art-head,.bg-study.reading>.art-body{display:none}
-.bg-crumb{display:flex;flex-wrap:wrap;font-size:16px;margin:0 0 30px}
-.bg-crumb a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:8px 0}
-.bg-crumb a+a::before{content:"/";display:inline-block;margin:0 12px;color:var(--ink-3)}
+.bg-study.reading>.back,.bg-study.reading>.art-head,.bg-study.reading>.art-body,.bg-study.reading>.bg-show{display:none}
+.bg-ways{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.bg-ways a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;color:var(--ink);background:var(--surface)}
+.bg-ways a::before{content:"\2190";font-size:19px;line-height:1}
+.bg-ways .bg-home{background:var(--ink);color:var(--bg)}
+.bg-ways a:hover{text-decoration:underline;text-underline-offset:4px}
 .bg-cols{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0 56px;align-items:start}
 .bg-side{position:sticky;top:88px;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin;padding:3px}
 .bg-back{display:flex;align-items:center;gap:12px;padding:15px 18px;background:var(--ink);color:var(--bg);border-radius:var(--radius);font-weight:700;font-size:17px;text-decoration:none}
@@ -58,6 +81,9 @@
 .bg-next{grid-column:2;text-align:right}
 @media(max-width:900px){.bg-cols{display:block}.bg-side{position:static;max-height:none;overflow:visible;margin:0 0 36px}.bg-side ul{display:none}
 .bg-side label{display:block;margin-top:14px;font-size:14px;color:var(--ink-2)}.bg-side label span{display:block;margin-bottom:6px}
-.bg-side select{width:100%;min-height:52px;padding:0 14px;font:700 17px var(--font);color:var(--ink);background:var(--surface);border:1px solid var(--rule-2);border-radius:var(--radius)}.bg-crumb{margin-bottom:18px}}
-@media(max-width:480px){.bg-index ul{gap:10px}.bg-index a{padding:15px 14px}.bg-index a::after{display:none}.bg-index b{font-size:17px}.bg-index span{font-size:13px}.prose .bg-more a{font-size:17px;padding:17px 18px}.bg-turnpage a{padding:15px 14px}.bg-turnpage b{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.bg-index a,.bg-more a::after{transition:none}}
+.bg-side select{width:100%;min-height:52px;padding:0 14px;font:700 17px var(--font);color:var(--ink);background:var(--surface);border:1px solid var(--rule-2);border-radius:var(--radius)}.bg-ways{margin-bottom:26px}.bg-all ul{grid-template-columns:1fr 1fr;gap:14px}.bg-call{flex-direction:column;align-items:stretch;padding:26px 24px}.bg-go{justify-content:space-between}}
+@media(max-width:640px){.bg-pin{padding:4px 8px;font-size:11.5px;pointer-events:none}.bg-pin::after{margin-left:-5px;border-width:5px 5px 0}.bg-pause{right:8px;bottom:8px;padding:0 14px;font-size:13px}.bg-call{padding:22px 18px}.bg-go{font-size:19px;padding:18px 20px}
+.bg-all ul{gap:10px;margin-top:26px}.bg-pic{margin-bottom:12px}.bg-all li b{font-size:17px;padding:0 12px}.bg-all li b::after{display:none}.bg-all li b+span{font-size:13px;padding:4px 12px 0}.bg-all li a{padding-bottom:14px}.bg-ways a{padding:0 16px}
+.prose .bg-more a{font-size:17px;padding:17px 18px}.bg-turnpage a{padding:15px 14px}.bg-turnpage b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.bg-more a::after,.bg-pin,.bg-pic img{transition:none}.bg-go::after,.bg-all li{animation:none}}
+@media(max-width:640px){.bg-pin[href$="autonomy"]{top:16%!important}}

@@ -27,7 +27,8 @@
   /* the chapters open here, inside the project page. They come from the workshop manual in the buggy repository. */
   var BASE='drive-by-wire-buggy/',HOME='#/project/drive-by-wire-buggy',read=art.querySelector('.bg-read'),doc=read.querySelector('.bg-doc'),sel=read.querySelector('select');
   var links=[].slice.call(read.querySelectorAll('.bg-side li a')),ids=links.map(function(a){return a.hash.split('/').pop()});
-  var ready=null,reading=false,place=0,siteTitle=document.title.split(' · ').pop();
+  var all=art.querySelector('.bg-all'),mode='',places={};
+  var ready=null,siteTitle=document.title.split(' · ').pop();
   function fix(u){return/^#[a-z]+$/.test(u)?(ids.indexOf(u.slice(1))<0?HOME:HOME+'/'+u.slice(1)):/^(https?:|data:|#)/.test(u)?u:BASE+u}
   function script(){return new Promise(function(ok,no){var s=document.createElement('script');s.src=BASE+'manual.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
   function manual(){
@@ -42,18 +43,30 @@
     }).catch(function(e){ready=null;throw e}));
   }
   function step(a,id,word){a.hidden=!id;if(id){a.href=HOME+'/'+id;a.innerHTML='<span>'+word+'</span><b>'+links[ids.indexOf(id)].textContent+'</b>'}}
+  /* three views: the story, the page with all the details, and one chapter */
   function open(){
-    var m=location.hash.match(/^#\/project\/drive-by-wire-buggy\/([a-z]+)/),id=m&&ids.indexOf(m[1])>=0?m[1]:'',was=reading;reading=!!id;
-    art.classList.toggle('reading',reading);read.hidden=!reading;
-    if(!reading){if(doc.shadowRoot)doc.shadowRoot.querySelectorAll('video').forEach(function(v){v.pause()});
-      if(was&&art.classList.contains('open')){var t=/^#bg-/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,place)}return}
+    var m=location.hash.match(/^#\/project\/drive-by-wire-buggy\/([a-z]+)/),id=m&&ids.indexOf(m[1])>=0?m[1]:'',now=id?'chapter':m&&m[1]==='details'?'details':'',was=mode;mode=now;
+    art.classList.toggle('reading',!!now);read.hidden=now!=='chapter';all.hidden=now!=='details';
+    if(!id){if(doc.shadowRoot)doc.shadowRoot.querySelectorAll('video').forEach(function(v){v.pause()});
+      if(now)document.title='All the details · aBAJA · '+siteTitle;
+      if(was&&was!==now&&art.classList.contains('open')){var t=/^#bg-/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,places[now]||0)}
+      if(now&&was!=='chapter')document.getElementById('bg-all').focus({preventScroll:true});return}
     var n=ids.indexOf(id);links.forEach(function(a,i){if(i===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});sel.value=id;
     step(read.querySelector('.bg-prev'),ids[n-1],'Before');step(read.querySelector('.bg-next'),ids[n+1],'Next');
     document.title=links[n].textContent+' · aBAJA · '+siteTitle;
-    manual().then(function(show){if(!reading||sel.value!==id)return;doc.shadowRoot.querySelectorAll('video').forEach(function(v){v.pause()});var s=show(id),h=s.querySelector('h2.title');if(h)h.focus({preventScroll:true})})
+    manual().then(function(show){if(mode!=='chapter'||sel.value!==id)return;doc.shadowRoot.querySelectorAll('video').forEach(function(v){v.pause()});var s=show(id),h=s.querySelector('h2.title');if(h)h.focus({preventScroll:true})})
       .catch(function(){if(!doc.shadowRoot)doc.innerHTML='<p>This chapter did not load. Check your connection and try again, or <a href="https://github.com/Varghese-Alen/drive-by-wire-buggy">read it on GitHub</a>.</p>'});
   }
-  art.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="'+HOME+'/"]');if(a&&!reading)place=window.scrollY});
+  art.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="'+HOME+'/"]');if(a)places[mode]=window.scrollY});
   sel.addEventListener('change',function(){location.hash=HOME+'/'+sel.value});
   window.addEventListener('hashchange',open);open();
+
+  /* the buggy comes apart: it plays only while it is on screen, and the names appear when the parts are spread out */
+  var film=art.querySelector('.bg-film'),vid=film.querySelector('video'),stopBtn=film.querySelector('.bg-pause'),held=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches),seen=false;
+  function names(){film.classList.toggle('apart',!vid.currentTime&&vid.paused||vid.currentTime>2.5&&vid.currentTime<6.1)}
+  function run(){stopBtn.textContent=held?'Play':'Pause';if(seen&&!held){var p=vid.play();if(p)p.catch(function(){held=true;stopBtn.textContent='Play';names()})}else vid.pause();names()}
+  stopBtn.addEventListener('click',function(){held=!held;run()});
+  (function tick(){if(!vid.paused)names();setTimeout(tick,120)})();
+  if('IntersectionObserver'in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;run()},{threshold:.25}).observe(film);else{seen=true;run()}
+  names();
 })();
