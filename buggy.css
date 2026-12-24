@@ -13,3 +13,14 @@
 .bg-study .tscroll .data{min-width:0}
 .bg-card img{display:block;width:100%;height:auto;aspect-ratio:4/3}
 @media(prefers-reduced-motion:reduce){.bg-tabs button{transition:none}}
+.bg-name{text-transform:none}
+.bg-index{margin:0 0 64px}
+.bg-index h2{display:block;margin:0 0 10px}
+.bg-index ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;border-top:2px solid var(--ink)}
+.prose .bg-index li,.prose .bg-index li+li{margin:0;border-bottom:1px solid var(--rule)}
+.bg-index a{display:block;padding:12px 0;text-decoration:none;color:var(--ink)}
+.bg-index b{display:block;font-weight:700}
+.bg-index span{display:block;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.bg-index a:hover b,.bg-index a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+.prose .bg-more{margin:14px 0 0}
+@media(max-width:480px){.bg-index ul{gap:0 16px}}
