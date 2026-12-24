@@ -23,4 +23,37 @@
     t.addEventListener('keydown',function(e){var n=tabs.length,k={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(k===undefined)return;e.preventDefault();pick(k,true)});
   });
   pick(0);
+
+  /* the chapters open here, inside the project page. They come from the workshop manual in the buggy repository. */
+  var BASE='drive-by-wire-buggy/',HOME='#/project/drive-by-wire-buggy',read=art.querySelector('.bg-read'),doc=read.querySelector('.bg-doc'),sel=read.querySelector('select');
+  var links=[].slice.call(read.querySelectorAll('.bg-side li a')),ids=links.map(function(a){return a.hash.split('/').pop()});
+  var ready=null,reading=false,place=0,siteTitle=document.title.split(' · ').pop();
+  function fix(u){return/^#[a-z]+$/.test(u)?(ids.indexOf(u.slice(1))<0?HOME:HOME+'/'+u.slice(1)):/^(https?:|data:|#)/.test(u)?u:BASE+u}
+  function script(){return new Promise(function(ok,no){var s=document.createElement('script');s.src=BASE+'manual.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+  function manual(){
+    return ready||(ready=Promise.all([fetch(BASE+'index.html').then(function(r){if(!r.ok)throw r.status;return r.text()}),script()]).then(function(r){
+      var page=new DOMParser().parseFromString(r[0],'text/html'),D=JSON.parse(page.getElementById('manual-data').textContent),root=doc.shadowRoot||doc.attachShadow({mode:'open'});
+      D.make.forEach(function(row){row[8]=row[8].replace(/href="([^"]+)"/g,function(m,u){return'href="'+fix(u)+'"'})});
+      var css=document.createElement('style');css.textContent=page.querySelector('style').textContent.replace(/:root\{[^}]*\}/,'')+
+        ':host{display:block;color:var(--ink);font:17px/1.6 var(--sans)}.no{display:none}h1,h2.title{font-size:clamp(34px,4vw,52px)}.pic img{background:#F9F4EA}a{color:inherit}';
+      root.replaceChildren(css);
+      ids.forEach(function(id){var c=page.getElementById(id);if(!c)return;['src','href','poster'].forEach(function(n){c.querySelectorAll('['+n+']').forEach(function(x){x.setAttribute(n,fix(x.getAttribute(n)))})});c.hidden=true;root.appendChild(document.importNode(c,true))});
+      return window.abajaManual(root,D,true);
+    }).catch(function(e){ready=null;throw e}));
+  }
+  function step(a,id,word){a.hidden=!id;if(id){a.href=HOME+'/'+id;a.innerHTML='<span>'+word+'</span><b>'+links[ids.indexOf(id)].textContent+'</b>'}}
+  function open(){
+    var m=location.hash.match(/^#\/project\/drive-by-wire-buggy\/([a-z]+)/),id=m&&ids.indexOf(m[1])>=0?m[1]:'',was=reading;reading=!!id;
+    art.classList.toggle('reading',reading);read.hidden=!reading;
+    if(!reading){if(doc.shadowRoot)doc.shadowRoot.querySelectorAll('video').forEach(function(v){v.pause()});
+      if(was&&art.classList.contains('open')){var t=/^#bg-/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,place)}return}
+    var n=ids.indexOf(id);links.forEach(function(a,i){if(i===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});sel.value=id;
+    step(read.querySelector('.bg-prev'),ids[n-1],'Before');step(read.querySelector('.bg-next'),ids[n+1],'Next');
+    document.title=links[n].textContent+' · aBAJA · '+siteTitle;
+    manual().then(function(show){if(!reading||sel.value!==id)return;doc.shadowRoot.querySelectorAll('video').forEach(function(v){v.pause()});var s=show(id),h=s.querySelector('h2.title');if(h)h.focus({preventScroll:true})})
+      .catch(function(){if(!doc.shadowRoot)doc.innerHTML='<p>This chapter did not load. Check your connection and try again, or <a href="https://github.com/Varghese-Alen/drive-by-wire-buggy">read it on GitHub</a>.</p>'});
+  }
+  art.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="'+HOME+'/"]');if(a&&!reading)place=window.scrollY});
+  sel.addEventListener('change',function(){location.hash=HOME+'/'+sel.value});
+  window.addEventListener('hashchange',open);open();
 })();

@@ -9,7 +9,7 @@
     if(study){pages.forEach(function(p){p.classList.remove('open')});arts.forEach(function(a){a.classList.toggle('open',a===study)});document.body.classList.remove('is-home','is-contact');navs.forEach(function(a){a.classList.toggle('on',a.dataset.nav==='projects')});document.title='Four wing flapping robot · '+baseTitle;requestAnimationFrame(function(){tgt.focus({preventScroll:true});tgt.scrollIntoView()});return;}
     if(tgt&&tgt.closest('article.art.open')){tgt.scrollIntoView();return;}
     var name='home',slug=null;
-    if(h.indexOf('#/project/')===0){slug=h.slice(10);name='projects';}
+    if(h.indexOf('#/project/')===0){slug=h.slice(10).split('/')[0];name='projects';}
     else if(h.length>2){name=h.slice(2).replace(/\/$/,'');}
     var sub=null;if(!slug&&name.indexOf('/')>0){sub=name.split('/')[1];name=name.split('/')[0];}
     var known=['home','projects','blogs','about','contact'];
