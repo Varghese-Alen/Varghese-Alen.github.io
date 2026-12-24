@@ -244,11 +244,11 @@
 <div class="grid art-head"><h1 id="er-title" tabindex="-1">Open source e-reader</h1>
 <figure class="dv-hero"><img alt="The reader in almond with a dark scroll dial, four dark keys and a plum power key, showing a page of text" src="assets/open-source-e-reader/hero-light.webp" data-fw-light="assets/open-source-e-reader/hero-light.webp" data-fw-dark="assets/open-source-e-reader/hero-dark.webp" width="1700" height="900" decoding="async" fetchpriority="high"><figcaption><span>Fig. 1</span><span>The full design. One screen, five keys, one dial.</span></figcaption></figure>
 <p class="lede">I have a lot of books and PDFs, and I wanted a calm place to read them. So I designed my own reader: a printed case, a custom board and software in the same style as this website.</p>
-<div class="meta"><div><b>Status</b>Digital prototype</div><div><b>Focus</b>Product design, electronics and software</div><div><b>Software</b>Creo, KiCad, Freerouting, FreeCAD, Blender, Python, Calibre</div><div><b>Files</b><a download href="assets/open-source-e-reader/project-files.zip">Everything in one zip</a></div><div><b>Source</b><a href="https://github.com/Varghese-Alen/open-source-e-reader" rel="noopener">Open on GitHub</a></div></div></div>
+<div class="meta"><div><b>Status</b>Digital prototype</div><div><b>Focus</b>Product design, electronics and software</div><div><b>Software</b>Made for this reader, vibe coded</div><div><b>Files</b><a download href="assets/open-source-e-reader/project-files.zip">Everything in one zip</a></div><div><b>Source</b><a href="https://github.com/Varghese-Alen/open-source-e-reader" rel="noopener">Open on GitHub</a></div></div></div>
 
 <div class="grid art-body">
 <aside class="spec" aria-label="Project facts and contents"><dl><div><dt>Screen</dt><dd>7.8 inch e-paper</dd></div><div><dt>Size</dt><dd>136 × 215 × 14.2 mm</dd></div><div><dt>Weight</dt><dd>About 330 g</dd></div><div><dt>Printed parts</dt><dd>9</dd></div></dl>
-<ol class="toc"><li><a href="#er-why">01 A machine for reading</a></li><li><a href="#er-cover">02 Off means the cover</a></li><li><a href="#er-software">03 Software on a Swiss grid</a></li><li><a href="#er-inside">04 What is inside</a></li><li><a href="#er-board">05 One custom board</a></li><li><a href="#er-build">06 Make your own</a></li><li><a href="#er-links">07 Software links</a></li><li><a href="#er-next">08 What is still open</a></li></ol>
+<ol class="toc"><li><a href="#er-why">01 A machine for reading</a></li><li><a href="#er-cover">02 Off means the cover</a></li><li><a href="#er-software">03 Its own software</a></li><li><a href="#er-inside">04 What is inside</a></li><li><a href="#er-board">05 One custom board</a></li><li><a href="#er-build">06 Make your own</a></li><li><a href="#er-next">07 What is still open</a></li></ol>
 </aside>
 <div class="prose"><p class="dv-note">The software runs on a computer today. The case and the board are designed and checked, but nobody has built the device yet. Weight and battery time are calculated.</p>
 
@@ -262,8 +262,8 @@
 <p>After 15 quiet minutes the control board cuts the battery completely. The cover does not notice.</p>
 <figure><img alt="The reader switched off, showing a black cover with a grey robot head, titled I, Robot" src="assets/open-source-e-reader/sleep-light.webp" data-fw-light="assets/open-source-e-reader/sleep-light.webp" data-fw-dark="assets/open-source-e-reader/sleep-dark.webp" width="1600" height="1280" decoding="async" loading="lazy"><figcaption><span>Fig. 3</span><span>Switched off. This simple cover was made for this project. It is not the real cover of the book.</span></figcaption></figure></section>
 
-<section><h2 id="er-software" tabindex="-1"><i aria-hidden="true">03</i><span>Software on a Swiss grid</span></h2>
-<p>This e-reader has its own software, made only for it. It was <strong>vibe coded</strong>.</p>
+<section><h2 id="er-software" tabindex="-1"><i aria-hidden="true">03</i><span>Its own software</span></h2>
+<p>This e-reader runs a program made only for it. It shows the books, listens to the keys and the dial, receives new books over Wi-Fi and keeps the cover on the screen when it is off. It was <strong>vibe coded</strong>, and all of it is public on GitHub.</p>
 <p>It uses the fonts of this website, one strict grid, thin lines and a black bar for the line you are on. There is nothing else on the page.</p>
 <figure><img alt="Eight screens: library, page, menu, contents, go to, send books, cover and a PDF page" src="assets/open-source-e-reader/screens-light.webp" data-fw-light="assets/open-source-e-reader/screens-light.webp" data-fw-dark="assets/open-source-e-reader/screens-dark.webp" width="1660" height="1098" decoding="async" loading="lazy"><figcaption><span>Fig. 4</span><span>Real screenshots. <em>I, Robot</em> by Isaac Asimov is only an example here: the cover was made for this project and the page text is sample text.</span></figcaption></figure>
 <ul class="dv-facts"><li><b>PDF</b>White margins are cut away, so the text is as large as it can be.</li><li><b>EPUB</b>Set line by line, with five text sizes.</li><li><b>Calibre</b>A button in Calibre sends books over Wi-Fi. Other formats become EPUB first.</li></ul>
@@ -285,10 +285,7 @@
 <ol><li>Try the reader software in a window on your computer.</li><li>Buy the display and the Raspberry Pi, and test them on the table.</li><li>Measure the parts and print a fit test in PLA.</li><li>Order the control board from a board factory.</li><li>Print the final parts in PETG.</li><li>Solder the wires between the boards.</li><li>Put it together with seven screws at the back.</li><li>Check every key, the dial and the charging. Then read.</li></ol>
 <p class="dv-files"><a href="https://github.com/Varghese-Alen/open-source-e-reader/blob/main/docs/diy-guide.md" rel="noopener">Open the full DIY guide</a><a href="https://github.com/Varghese-Alen/open-source-e-reader/blob/main/docs/components.md" rel="noopener">See the parts lists</a></p></section>
 
-<section><h2 id="er-links" tabindex="-1"><i aria-hidden="true">07</i><span>Software links</span></h2>
-<table class="data wide"><caption>Every program I used, and where to get it</caption><thead><tr><th scope="col">Software</th><th scope="col">What it is for</th></tr></thead><tbody><tr><td><a href="https://github.com/Varghese-Alen/open-source-e-reader/tree/main/software" rel="noopener">E-reader software</a></td><td>Runs on the e-reader. Vibe coded</td></tr><tr><td><a href="https://calibre-ebook.com/download" rel="noopener">Calibre</a></td><td>Keeps, converts and sends the books</td></tr><tr><td><a href="https://www.raspberrypi.com/software/" rel="noopener">Raspberry Pi Imager</a></td><td>Writes the memory card</td></tr><tr><td><a href="https://www.python.org/downloads/" rel="noopener">Python</a></td><td>Runs the reader software</td></tr><tr><td><a href="https://www.ptc.com/en/products/creo/parametric" rel="noopener">Creo Parametric</a></td><td>The 3D model</td></tr><tr><td><a href="https://www.freecad.org" rel="noopener">FreeCAD</a></td><td>Checks the fit and opens the STEP files</td></tr><tr><td><a href="https://www.kicad.org" rel="noopener">KiCad</a></td><td>The control board</td></tr><tr><td><a href="https://github.com/freerouting/freerouting" rel="noopener">Freerouting</a></td><td>The tracks on the board</td></tr><tr><td><a href="https://www.blender.org" rel="noopener">Blender</a></td><td>The pictures</td></tr></tbody></table></section>
-
-<section><h2 id="er-next" tabindex="-1"><i aria-hidden="true">08</i><span>What is still open</span></h2>
+<section><h2 id="er-next" tabindex="-1"><i aria-hidden="true">07</i><span>What is still open</span></h2>
 <p>The computer says the parts fit. A real build has to prove it. The display ribbon must fold back behind the glass, and I have not held one yet. I also do not know how fast pages turn on the small computer.</p>
 <p>So the next step is simple: test the display on the table, print the middle plate, and fold the ribbon once by hand.</p>
 <p class="dv-files"><a download href="assets/open-source-e-reader/project-files.zip">Download the files</a><a href="https://github.com/Varghese-Alen/open-source-e-reader" rel="noopener">See it on GitHub</a></p>
@@ -539,7 +536,7 @@
 
 <script src="pc-case.js?v=pccase-loop1"></script>
 <script src="assets/four-wing-flapping-robot/theme.js?v=airflow1"></script>
-<script src="app.js?v=ereader2"></script>
+<script src="app.js?v=ereader3"></script>
 <script src="desk-vacuum.js?v=3"></script>
 <script src="buggy.js?v=3"></script>
 <script src="video-controls.js?v=hover1"></script>
