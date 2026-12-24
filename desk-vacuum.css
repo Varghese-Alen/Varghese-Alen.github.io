@@ -27,3 +27,16 @@
 .dv-card img{display:block;width:100%;height:auto;aspect-ratio:4/3}
 @media(max-width:640px){.dv-pair{grid-template-columns:minmax(0,1fr)}.dv-facts{grid-template-columns:minmax(0,1fr);gap:18px}.dv-study figcaption{grid-template-columns:42px minmax(0,1fr);gap:10px}.dv-study .data{min-width:0}}
 @media(prefers-reduced-motion:reduce){.dv-steps button{transition:none}}
+/* Open source e-reader: parts list and step by step guide */
+#art-open-source-e-reader .prose h3{font-size:21px;margin:44px 0 10px;color:var(--ink);scroll-margin-top:88px}
+#art-open-source-e-reader .prose h2+h3{margin-top:0}
+#art-open-source-e-reader .prose p+p{margin-top:14px}
+#art-open-source-e-reader .prose ol:not(.toc){margin:14px 0 18px 20px;color:var(--body)}
+#art-open-source-e-reader .prose .dv-files{margin-top:28px}
+#art-open-source-e-reader .prose pre{margin:16px 0 20px;padding:14px 16px;border:1px solid var(--rule-2);border-radius:var(--radius,6px);overflow-x:auto;font-size:13px;line-height:1.7;color:var(--ink)}
+#art-open-source-e-reader .prose code{font-family:var(--mono);font-size:13px}
+#art-open-source-e-reader .prose .tscroll{margin:28px 0}
+#art-open-source-e-reader .prose .tscroll .data{margin:0}
+#art-open-source-e-reader .prose .data caption{text-align:left;font-size:15px;color:var(--ink);padding-bottom:8px}
+#art-open-source-e-reader .prose .data td:first-child{min-width:120px}
+#art-open-source-e-reader .prose .data td:nth-child(3),#art-open-source-e-reader .prose .data th:nth-child(3){white-space:nowrap;padding-right:0}

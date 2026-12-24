@@ -47,7 +47,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Arapey:ital@1&family=Lato:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=rover-lab2">
 <link rel="stylesheet" href="pc-case.css?v=pccase-reference1">
-<link rel="stylesheet" href="desk-vacuum.css?v=3">
+<link rel="stylesheet" href="desk-vacuum.css?v=4">
 <link rel="stylesheet" href="buggy.css?v=6">
 </head>
 <body>
@@ -248,7 +248,7 @@
 
 <div class="grid art-body">
 <aside class="spec" aria-label="Project facts and contents"><dl><div><dt>Screen</dt><dd>7.8 inch e-paper</dd></div><div><dt>Size</dt><dd>136 × 215 × 14.2 mm</dd></div><div><dt>Weight</dt><dd>About 330 g</dd></div><div><dt>Printed parts</dt><dd>9</dd></div></dl>
-<ol class="toc"><li><a href="#er-why">01 A machine for reading</a></li><li><a href="#er-cover">02 Off means the cover</a></li><li><a href="#er-software">03 Its own software</a></li><li><a href="#er-inside">04 What is inside</a></li><li><a href="#er-board">05 One custom board</a></li><li><a href="#er-build">06 Make your own</a></li><li><a href="#er-next">07 What is still open</a></li></ol>
+<ol class="toc"><li><a href="#er-why">01 A machine for reading</a></li><li><a href="#er-cover">02 Off means the cover</a></li><li><a href="#er-software">03 Its own software</a></li><li><a href="#er-inside">04 What is inside</a></li><li><a href="#er-board">05 One custom board</a></li><li><a href="#er-parts">06 Parts list</a></li><li><a href="#er-build">07 Make your own</a></li><li><a href="#er-next">08 What is still open</a></li></ol>
 </aside>
 <div class="prose"><p class="dv-note">The software runs on a computer today. The case and the board are designed and checked, but nobody has built the device yet. Weight and battery time are calculated.</p>
 
@@ -263,11 +263,18 @@
 <figure><img alt="The reader switched off, showing a black cover with a grey robot head, titled I, Robot" src="assets/open-source-e-reader/sleep-light.webp" data-fw-light="assets/open-source-e-reader/sleep-light.webp" data-fw-dark="assets/open-source-e-reader/sleep-dark.webp" width="1600" height="1280" decoding="async" loading="lazy"><figcaption><span>Fig. 3</span><span>Switched off. This simple cover was made for this project. It is not the real cover of the book.</span></figcaption></figure></section>
 
 <section><h2 id="er-software" tabindex="-1"><i aria-hidden="true">03</i><span>Its own software</span></h2>
-<p>This e-reader runs a program made only for it. It shows the books, listens to the keys and the dial, receives new books over Wi-Fi and keeps the cover on the screen when it is off. It was <strong>vibe coded</strong>, and all of it is public on GitHub.</p>
-<p>It uses the fonts of this website, one strict grid, thin lines and a black bar for the line you are on. There is nothing else on the page.</p>
+<h3>What it is</h3>
+<p>A reading program made only for this e-reader. It starts by itself when you press the power key, and it is the only thing you ever see on the screen. It is written in Python, and it was <strong>vibe coded</strong>.</p>
+<h3>Why it needs its own</h3>
+<p>Most reading apps expect a touch screen and a fast display. This reader has neither. It has five keys, a dial and an e-paper screen that changes slowly. So the program is built around those parts:</p>
+<ul><li>Every page and menu works with the keys and the dial.</li><li>Screens stay still. There are no animations that would flicker on e-paper.</li><li>It keeps the cover on the screen and tells the control board to cut the battery.</li><li>It uses the fonts of this website, one strict grid and thin lines, so the inside matches the outside.</li></ul>
 <figure><img alt="Eight screens: library, page, menu, contents, go to, send books, cover and a PDF page" src="assets/open-source-e-reader/screens-light.webp" data-fw-light="assets/open-source-e-reader/screens-light.webp" data-fw-dark="assets/open-source-e-reader/screens-dark.webp" width="1660" height="1098" decoding="async" loading="lazy"><figcaption><span>Fig. 4</span><span>Real screenshots. <em>I, Robot</em> by Isaac Asimov is only an example here: the cover was made for this project and the page text is sample text.</span></figcaption></figure>
-<ul class="dv-facts"><li><b>PDF</b>White margins are cut away, so the text is as large as it can be.</li><li><b>EPUB</b>Set line by line, with five text sizes.</li><li><b>Calibre</b>A button in Calibre sends books over Wi-Fi. Other formats become EPUB first.</li></ul>
-<p>The reader can also open a Calibre library directly. It only reads it and never changes it.</p>
+<h3>What it does</h3>
+<ul class="dv-facts"><li><b>Library</b>Shows your books and remembers your place in each one.</li><li><b>PDF</b>Cuts away white margins, so the text is as large as it can be. You can also zoom and change the contrast.</li><li><b>EPUB</b>Sets the text line by line, in five sizes.</li><li><b>Find your way</b>Contents, bookmarks and go to a page.</li><li><b>Send books</b>Takes books over Wi-Fi with a code from the screen.</li><li><b>Sleep</b>Shows the cover after 10 quiet minutes and switches off after 15.</li></ul>
+<h3>How it works with Calibre</h3>
+<p>Calibre is a program for your computer that keeps all your books in order. The e-reader has its own button for it: mark some books, press the button, and they travel over Wi-Fi. Other formats become EPUB first. The reader can also open a Calibre library directly. It only reads it and never changes it.</p>
+<h3>What it cannot do</h3>
+<p>It does not open books with copy protection. It has no notes, dictionary or search inside a book. Complex EPUB pages, such as wide tables, are simplified.</p>
 <p class="dv-files"><a href="https://github.com/Varghese-Alen/open-source-e-reader/tree/main/software" rel="noopener">See the software</a><a href="https://github.com/Varghese-Alen/open-source-e-reader/blob/main/docs/software.md" rel="noopener">Read the notes on it</a></p></section>
 
 <section><h2 id="er-inside" tabindex="-1"><i aria-hidden="true">04</i><span>What is inside</span></h2>
@@ -279,13 +286,49 @@
 <p>The keys, the dial sensor, the USB-C socket and the power switch share one board. The dial has no contacts that wear out. A small magnet turns above a sensor, and the sensor reads the angle.</p>
 <figure><img alt="The long control board with five key switches and the dial sensor" src="assets/open-source-e-reader/board-light.webp" data-fw-light="assets/open-source-e-reader/board-light.webp" data-fw-dark="assets/open-source-e-reader/board-dark.webp" width="1600" height="451" decoding="async" loading="lazy"><figcaption><span>Fig. 7</span><span>The control board, 127 mm wide. All parts are on one side, so a factory can place them in one go. The USB-C socket is not drawn: it sits on the gold pads at the lower edge.</span></figcaption></figure></section>
 
-<section><h2 id="er-build" tabindex="-1"><i aria-hidden="true">06</i><span>Make your own</span></h2>
-<p>Print the case in PETG. It is tough, takes screws well and stays firm in a warm room. PLA is fine for a first fit test. ASA is better if the reader lives in the sun.</p>
-<table class="data wide"><caption>What you need</caption><thead><tr><th scope="col">Group</th><th scope="col">Parts</th></tr></thead><tbody><tr><td>Buy</td><td>Waveshare 7.8 inch display, Raspberry Pi Zero 2 W, PowerBoost 1000C, 5000 mAh cell, bearing, magnet, screws</td></tr><tr><td>Print</td><td>Front, back, middle plate, five keys, dial. About 125 g</td></tr><tr><td>Order</td><td>One control board, two layers</td></tr><tr><td>Install</td><td>The reader software and the Calibre button</td></tr></tbody></table>
-<ol><li>Try the reader software in a window on your computer.</li><li>Buy the display and the Raspberry Pi, and test them on the table.</li><li>Measure the parts and print a fit test in PLA.</li><li>Order the control board from a board factory.</li><li>Print the final parts in PETG.</li><li>Solder the wires between the boards.</li><li>Put it together with seven screws at the back.</li><li>Check every key, the dial and the charging. Then read.</li></ol>
-<p class="dv-files"><a href="https://github.com/Varghese-Alen/open-source-e-reader/blob/main/docs/diy-guide.md" rel="noopener">Open the full DIY guide</a><a href="https://github.com/Varghese-Alen/open-source-e-reader/blob/main/docs/components.md" rel="noopener">See the parts lists</a></p></section>
+<section><h2 id="er-parts" tabindex="-1"><i aria-hidden="true">06</i><span>Parts list</span></h2>
+<div class="tscroll" tabindex="0" role="region" aria-label="Parts to buy"><table class="data wide"><caption>Parts to buy</caption><thead><tr><th scope="col">Part</th><th scope="col">Exact type</th><th scope="col">Qty</th></tr></thead><tbody><tr><td>E-paper display</td><td>Waveshare 7.8 inch e-Paper HAT, 1872 × 1404, with IT8951 board</td><td>1</td></tr><tr><td>Computer</td><td>Raspberry Pi Zero 2 W, without header</td><td>1</td></tr><tr><td>Power board</td><td>Adafruit PowerBoost 1000C</td><td>1</td></tr><tr><td>Battery</td><td>Lithium polymer cell 605595, 3.7 V, 5000 mAh, 6 × 55 × 95 mm, with protection board</td><td>1</td></tr><tr><td>Memory card</td><td>microSD, 32 GB</td><td>1</td></tr><tr><td>Bearing</td><td>MR128ZZ, 8 × 12 × 3.5 mm</td><td>1</td></tr><tr><td>Magnet</td><td>Round, 6 × 2.5 mm, magnetised across the diameter. A normal magnet does not work</td><td>1</td></tr><tr><td>Case screws</td><td>M2.5 × 10 mm, countersunk, for plastic</td><td>4</td></tr><tr><td>Middle plate screws</td><td>M2.5 × 6 mm, countersunk, for plastic</td><td>3</td></tr><tr><td>Board screws</td><td>M2.5 × 4 mm, pan head</td><td>8</td></tr><tr><td>Wire</td><td>Silicone wire, 28 AWG for signals and 24 AWG for power</td><td>1 m each</td></tr><tr><td>Tape</td><td>Thin double-sided foam tape, 0.5 mm, and polyimide tape</td><td>1 each</td></tr></tbody></table></div>
+<div class="tscroll" tabindex="0" role="region" aria-label="Parts to 3D print, all in PETG"><table class="data wide"><caption>Parts to 3D print, all in PETG</caption><thead><tr><th scope="col">Part</th><th scope="col">Colour</th><th scope="col">Weight</th></tr></thead><tbody><tr><td>Front</td><td>Almond</td><td>36 g</td></tr><tr><td>Back plate</td><td>Carbon</td><td>51 g</td></tr><tr><td>Middle plate</td><td>Any</td><td>34 g</td></tr><tr><td>Power key</td><td>Plum</td><td>Under 1 g</td></tr><tr><td>Back, select, previous and next keys</td><td>Carbon</td><td>Under 1 g each</td></tr><tr><td>Scroll dial</td><td>Carbon</td><td>2 g</td></tr></tbody></table></div>
+<p>PETG is tough, takes screws well and stays firm in a warm room. PLA is fine for a first fit test. ASA is better if the reader lives in the sun.</p>
+<div class="tscroll" tabindex="0" role="region" aria-label="Parts on the custom board"><table class="data wide"><caption>Parts on the custom board</caption><thead><tr><th scope="col">Part</th><th scope="col">Type</th><th scope="col">Qty</th></tr></thead><tbody><tr><td>Dial sensor</td><td>AS5600-ASOM</td><td>1</td></tr><tr><td>Battery meter</td><td>MCP3221A5T-I/OT</td><td>1</td></tr><tr><td>Key switches</td><td>PTS645SM43SMTR92, 4.3 mm high</td><td>5</td></tr><tr><td>USB-C socket</td><td>HRO TYPE-C-31-M-12</td><td>1</td></tr><tr><td>Transistors</td><td>BSS138</td><td>2</td></tr><tr><td>Double diode</td><td>BAT54C</td><td>1</td></tr><tr><td>Resistors, 0805</td><td>2 × 5.1k, 1 × 1k, 1 × 10k, 1 × 33k, 2 × 100k, 2 × 1M</td><td>9</td></tr><tr><td>Capacitors, 0805</td><td>1 × 10 µF, 3 × 100 nF</td><td>4</td></tr></tbody></table></div>
+<p><b>Tools:</b> a 3D printer with a bed of at least 220 × 220 mm, a soldering iron with a fine tip, a caliper, a multimeter, small screwdrivers, a 2 mm drill or reamer, and tweezers.</p></section>
 
-<section><h2 id="er-next" tabindex="-1"><i aria-hidden="true">07</i><span>What is still open</span></h2>
+<section><h2 id="er-build" tabindex="-1"><i aria-hidden="true">07</i><span>Make your own</span></h2>
+<p>Nobody has built this design yet, so finish and test each step before you start the next. The files for every step are in the <a download href="assets/open-source-e-reader/project-files.zip">project zip</a>.</p>
+<p><b>Battery safety:</b> use a cell with a protection board. Check plus and minus with a multimeter before you connect it. Never bend, squeeze or pierce it, stay with it during the first charge, and disconnect it before you solder.</p>
+<h3>Step 1: Try the software</h3>
+<p>Install Python 3.11 or newer on your computer. Unpack the project zip, open a terminal in that folder and run:</p>
+<pre tabindex="0"><code>cd software
+pip install pillow pypdfium2
+python -m ereader --window "path/to/your/books"</code></pre>
+<p>The arrow keys turn the dial and the pages. Enter selects, Escape goes back and P is the power key.</p>
+<h3>Step 2: Test the display on the table</h3>
+<ol><li>Write down the VCOM number printed on the display ribbon, for example -1.50. Every display has its own.</li><li>Connect the display, its adapter and the display board as the maker shows. Set the board to SPI.</li><li>Put Raspberry Pi OS Lite (64-bit) on the memory card. Name the computer <code>ereader</code> and set your user name, Wi-Fi and SSH.</li><li>Wire the display board to the Raspberry Pi with the table below.</li><li>Copy the software over and set it up. Use your own user name and VCOM number:</li></ol>
+<pre tabindex="0"><code>scp -r software yourname@ereader.local:
+ssh yourname@ereader.local
+cd software/setup
+sh setup.sh -1.50
+sudo reboot</code></pre>
+<p>The library should appear on the screen.</p>
+<div class="tscroll" tabindex="0" role="region" aria-label="Display board to Raspberry Pi"><table class="data wide"><caption>Display board to Raspberry Pi</caption><thead><tr><th scope="col">Display board</th><th scope="col">Raspberry Pi pin</th></tr></thead><tbody><tr><td>5V</td><td>2</td></tr><tr><td>GND</td><td>6</td></tr><tr><td>MISO</td><td>21 (GPIO 9)</td></tr><tr><td>MOSI</td><td>19 (GPIO 10)</td></tr><tr><td>SCK</td><td>23 (GPIO 11)</td></tr><tr><td>CS</td><td>24 (GPIO 8)</td></tr><tr><td>RST</td><td>11 (GPIO 17)</td></tr><tr><td>HRDY</td><td>18 (GPIO 24)</td></tr></tbody></table></div>
+<h3>Step 3: Measure and print a fit test</h3>
+<ol><li>Measure the display, the boards, the battery and the bearing with a caliper, and compare them with the sizes in the project files.</li><li>Print the middle plate, the dial and one key in PLA.</li><li>Fold the display ribbon behind the plate once, in a wide curve. If it does not reach, stop and change the plate.</li><li>Push the bearing on the dial shaft. It should turn freely.</li></ol>
+<h3>Step 4: Order the control board</h3>
+<ol><li>Send the gerber zip to a board factory. Choose 2 layers and 1.6 mm.</li><li>To have the parts placed as well, also send the parts list and the positions file.</li><li>If you solder it yourself, start with the USB-C socket and the dial sensor, then the small parts, then the keys.</li><li>Leave J2 and J3 empty. They are only holes for wires.</li><li>Check with a multimeter that 3V3 and GND, and USB and GND, are not joined.</li></ol>
+<h3>Step 5: Print the final parts</h3>
+<p>Print everything in PETG. Clean the bearing seat, the dial shaft and the screw holes. Every key should slide freely.</p>
+<h3>Step 6: Wire it</h3>
+<p>Keep the battery disconnected. Cut the wires a little longer than they need to be, and lay them beside the boards, not over the battery.</p>
+<div class="tscroll" tabindex="0" role="region" aria-label="Control board J3 to Raspberry Pi"><table class="data wide"><caption>Control board J3 to Raspberry Pi</caption><thead><tr><th scope="col">Control board</th><th scope="col">Raspberry Pi pin</th></tr></thead><tbody><tr><td>3V3</td><td>1</td></tr><tr><td>GND</td><td>9</td></tr><tr><td>SDA</td><td>3 (GPIO 2)</td></tr><tr><td>SCL</td><td>5 (GPIO 3)</td></tr><tr><td>HOLD</td><td>7 (GPIO 4)</td></tr><tr><td>PWR</td><td>37 (GPIO 26)</td></tr><tr><td>BACK</td><td>29 (GPIO 5)</td></tr><tr><td>SEL</td><td>31 (GPIO 6)</td></tr><tr><td>PREV</td><td>33 (GPIO 13)</td></tr><tr><td>NEXT</td><td>35 (GPIO 19)</td></tr></tbody></table></div>
+<div class="tscroll" tabindex="0" role="region" aria-label="Power board connections"><table class="data wide"><caption>Power board connections</caption><thead><tr><th scope="col">From</th><th scope="col">To</th></tr></thead><tbody><tr><td>Control board J2, USB</td><td>Power board USB</td></tr><tr><td>Control board J2, BAT</td><td>Power board Bat</td></tr><tr><td>Control board J2, EN</td><td>Power board EN</td></tr><tr><td>Control board J2, GND</td><td>Power board GND</td></tr><tr><td>Power board 5V output</td><td>Raspberry Pi pin 4</td></tr><tr><td>Power board output GND</td><td>Raspberry Pi pin 14</td></tr></tbody></table></div>
+<p>Test the keys first, then the dial with the magnet about 1 mm above the sensor, then charging, and the battery last.</p>
+<h3>Step 7: Put it together</h3>
+<ol><li>Trim the plastic 40-pin socket off the display board, slowly, pin by pin.</li><li>Screw the display board and the Raspberry Pi to the middle plate. Tape down the battery, the power board and the adapter. Put polyimide tape under each board.</li><li>Press the bearing into the front from the inside. Glue the magnet into the dial, then push the dial shaft through the bearing.</li><li>Lay the front face down on a cloth. Put the display in, then the middle plate.</li><li>Drop in the five keys, then lay the control board over them with its parts facing the front.</li><li>Hook the top edge of the back plate in, close it and put in the seven screws. Stop when they are snug.</li></ol>
+<h3>Step 8: Check it, then read</h3>
+<ul><li>Every key clicks and comes back.</li><li>One turn of the dial moves 24 steps.</li><li>The power key shows the cover of your book. Press it again and you are back on the same page.</li><li>After 15 quiet minutes it switches off and the cover stays.</li><li>Nothing gets hot while it charges.</li></ul>
+<p class="dv-files"><a href="https://github.com/Varghese-Alen/open-source-e-reader/blob/main/docs/diy-guide.md" rel="noopener">Help if something does not work</a><a href="https://github.com/Varghese-Alen/open-source-e-reader/blob/main/docs/materials.md" rel="noopener">Print settings</a></p></section>
+
+<section><h2 id="er-next" tabindex="-1"><i aria-hidden="true">08</i><span>What is still open</span></h2>
 <p>The computer says the parts fit. A real build has to prove it. The display ribbon must fold back behind the glass, and I have not held one yet. I also do not know how fast pages turn on the small computer.</p>
 <p>So the next step is simple: test the display on the table, print the middle plate, and fold the ribbon once by hand.</p>
 <p class="dv-files"><a download href="assets/open-source-e-reader/project-files.zip">Download the files</a><a href="https://github.com/Varghese-Alen/open-source-e-reader" rel="noopener">See it on GitHub</a></p>
@@ -536,7 +579,7 @@
 
 <script src="pc-case.js?v=pccase-loop1"></script>
 <script src="assets/four-wing-flapping-robot/theme.js?v=airflow1"></script>
-<script src="app.js?v=ereader3"></script>
+<script src="app.js?v=ereader4"></script>
 <script src="desk-vacuum.js?v=3"></script>
 <script src="buggy.js?v=3"></script>
 <script src="video-controls.js?v=hover1"></script>
