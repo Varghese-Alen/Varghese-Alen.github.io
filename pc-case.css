@@ -41,3 +41,8 @@
  #art-sheet-metal-pc-case .art-head .lede{grid-column:1/13;grid-row:3;}
  #art-sheet-metal-pc-case .art-head .meta{grid-column:1/13;grid-row:4;}
 }
+
+/* studio renders, two across */
+#art-sheet-metal-pc-case .pcc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin:0 0 34px;}
+#art-sheet-metal-pc-case .pcc-pair .pcc-figure{margin:0;}
+@media(max-width:640px){#art-sheet-metal-pc-case .pcc-pair{grid-template-columns:minmax(0,1fr);}}
