@@ -10,7 +10,7 @@ This repository is the source of my engineering notebook: build logs, project wr
 
 | Project | What it is |
 | --- | --- |
-| [Drive by wire buggy](https://varghese-alen.github.io/#/project/drive-by-wire-buggy) | An electric off road buggy you can drive by hand or by computer, checked in simulation, with STEP, STL and DXF files. |
+| [aBAJA, the autonomous (driverless) buggy](https://varghese-alen.github.io/#/project/drive-by-wire-buggy) | An electric off road buggy that can drive itself with a driver ready to take over, checked in simulation, with STEP, STL and DXF files. |
 | [Handheld desk vacuum](https://varghese-alen.github.io/#/project/handheld-desk-vacuum) | A small cordless vacuum designed around its airflow and checked in simulation, with STEP and STL files. |
 | [Four wing flapping robot](https://varghese-alen.github.io/#/project/four-wing-flapping-robot) | A flapping wing robot with an elastic spring transmission, studied in simulation, with a bench design to test it. |
 | [Sheet metal PC case](https://varghese-alen.github.io/#/project/sheet-metal-pc-case) | A minimalist computer case made only from laser cut, bent sheet metal, with drawings, BOM and STEP files. |
