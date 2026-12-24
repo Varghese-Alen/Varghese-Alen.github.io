@@ -1,0 +1,15 @@
+/* Drive by wire buggy. Shares the figure and note styles in desk-vacuum.css and uses only the site's variables. */
+.bg-study .dv-clip video{aspect-ratio:1280/722}
+.bg-spin img{cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bg-turn{display:flex;align-items:center;gap:16px;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.bg-turn span{white-space:nowrap}
+.bg-turn input{flex:1;max-width:360px;min-width:0;height:44px;margin:0;accent-color:var(--red);cursor:pointer}
+.bg-turn input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bg-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.bg-tabs button{font-family:var(--mono);font-size:12px;line-height:1;color:var(--ink-2);background:transparent;border:1px solid var(--rule-2);border-radius:999px;padding:12px 16px;min-height:44px;cursor:pointer;transition:color .2s,border-color .2s,background-color .2s}
+.bg-tabs button:hover{color:var(--ink);border-color:var(--ink-3)}
+.bg-tabs button[aria-selected="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.bg-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bg-study .tscroll .data{min-width:0}
+.bg-card img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+@media(prefers-reduced-motion:reduce){.bg-tabs button{transition:none}}
