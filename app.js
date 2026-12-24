@@ -111,7 +111,6 @@
         box.appendChild(txt('span','',[].slice.call(c.querySelectorAll('.pc-top time, .pc-top span')).map(function(x){return x.textContent}).join(' · ')));row.appendChild(box);p.appendChild(row)});
       var rs=mk('research','03 · Research');
       [].slice.call(document.querySelectorAll('main[data-page="research"] .rs-paper')).slice(0,1).forEach(function(c){var row=document.createElement('div');row.className='pv-card';var im=c.querySelector('img');if(im)row.appendChild(im.cloneNode(true));var box=document.createElement('div');box.appendChild(txt('b','',(c.querySelector('h2')||{}).textContent.split('?')[0]+'?'));box.appendChild(txt('span','','Paper · In review'));row.appendChild(box);rs.appendChild(row)});
-      [].slice.call(document.querySelectorAll('.rs-log li')).slice(0,2).forEach(function(l){var r=document.createElement('div');r.className='pv-row';r.appendChild(txt('i','',l.querySelector('time').textContent.slice(0,6)));r.appendChild(txt('b','',l.querySelector('b').textContent));rs.appendChild(r)});
       var b=mk('blogs','04 · Blogs');
       REL.filter(function(x){return x.kind==='Blog'}).sort(function(x,y){return x.k<y.k?1:-1}).slice(0,2).forEach(function(x){var r=document.createElement('div');r.className='pv-row';r.appendChild(txt('i','',x.d));r.appendChild(txt('b','',x.t));b.appendChild(r)});
       var ab=mk('about','05 · About');
