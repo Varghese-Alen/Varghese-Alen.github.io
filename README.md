@@ -10,7 +10,7 @@ This repository is the source of my engineering notebook: build logs, project wr
 
 | Project | What it is |
 | --- | --- |
-| [ER-1, an open e-reader](https://varghese-alen.github.io/#/project/er-1-e-reader) | A printable 7.8 inch e-paper reader with real keys, a scroll dial, a custom board and its own software. |
+| [Open source e-reader](https://varghese-alen.github.io/#/project/open-source-e-reader) | A printable 7.8 inch e-paper reader with real keys, a scroll dial, a custom board and its own software. |
 | [aBAJA, the autonomous (driverless) buggy](https://varghese-alen.github.io/#/project/drive-by-wire-buggy) | An electric off road buggy that can drive itself with a driver ready to take over, checked in simulation, with STEP, STL and DXF files. |
 | [Handheld desk vacuum](https://varghese-alen.github.io/#/project/handheld-desk-vacuum) | A small cordless vacuum designed around its airflow and checked in simulation, with STEP and STL files. |
 | [Four wing flapping robot](https://varghese-alen.github.io/#/project/four-wing-flapping-robot) | A flapping wing robot with an elastic spring transmission, studied in simulation, with a bench design to test it. |
