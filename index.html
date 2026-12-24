@@ -120,6 +120,7 @@
     <span class="cnt" id="pcount" aria-live="polite">0 projects</span>
   </div>
   <div class="pgrid">
+    <a class="pc dv-card" href="#/project/er-1-e-reader" data-tags="eng prod"><span class="plate"><img alt="The ER-1 e-reader with its keys and scroll dial" src="assets/er-1-e-reader/card-light.webp" data-fw-light="assets/er-1-e-reader/card-light.webp" data-fw-dark="assets/er-1-e-reader/card-dark.webp" width="1200" height="900" decoding="async" loading="lazy"></span><span class="pc-top"><time datetime="2026-12-25">25 Dec 2026</time></span><span class="pc-t">ER-1, an open e-reader</span></a>
     <a class="pc bg-card" href="#/project/drive-by-wire-buggy" data-tags="eng"><span class="plate"><img alt="The off road buggy with a dark tube frame, plum side panels and gold springs" src="assets/drive-by-wire-buggy/card.webp" width="1200" height="900" decoding="async" loading="lazy"></span><span class="pc-top"><time datetime="2026-12-25">25 Dec 2026</time></span><span class="pc-t">aBAJA, the autonomous (driverless) buggy</span></a>
     <a class="pc dv-card" href="#/project/handheld-desk-vacuum" data-tags="eng prod"><span class="plate"><img alt="The desk vacuum from the front, with its clear bin and plum cyclones" src="assets/handheld-desk-vacuum/card-light.webp" data-fw-light="assets/handheld-desk-vacuum/card-light.webp" data-fw-dark="assets/handheld-desk-vacuum/card-dark.webp" width="1200" height="900" decoding="async" loading="lazy"></span><span class="pc-top"><time datetime="2026-12-23">23 Dec 2026</time></span><span class="pc-t">Handheld desk vacuum</span></a>
 <a class="pc flapper-card" href="#/project/four-wing-flapping-robot" data-tags="eng"><span class="plate"><img src="assets/four-wing-flapping-robot/card-dark.webp" data-fw-light="assets/four-wing-flapping-robot/card-light.webp" data-fw-dark="assets/four-wing-flapping-robot/card-dark.webp" alt="The four wing aircraft reference at midstroke" width="1200" height="900" loading="lazy" decoding="async"></span><span class="pc-top"><time datetime="2026-11-21">21 Nov 2026</time></span><span class="pc-t">Four wing flapping robot</span></a>
@@ -239,6 +240,53 @@
 
 
 
+<article id="art-er-1-e-reader" class="wrap art dv-study" data-slug="er-1-e-reader" aria-labelledby="er-title"><a class="back" href="#/projects">← All projects</a>
+<div class="grid art-head"><h1 id="er-title" tabindex="-1">ER-1, an open e-reader</h1>
+<figure class="dv-hero"><img alt="The reader in almond with a dark scroll dial, four dark keys and a plum power key, showing a page of text" src="assets/er-1-e-reader/hero-light.webp" data-fw-light="assets/er-1-e-reader/hero-light.webp" data-fw-dark="assets/er-1-e-reader/hero-dark.webp" width="1700" height="900" decoding="async" fetchpriority="high"><figcaption><span>Fig. 1</span><span>The full design. One screen, five keys, one dial.</span></figcaption></figure>
+<p class="lede">I have a lot of books and PDFs, and I wanted a calm place to read them. So I designed my own reader: a printed case, a custom board and software in the same style as this website.</p>
+<div class="meta"><div><b>Status</b>Digital prototype</div><div><b>Focus</b>Product design, electronics and software</div><div><b>Software</b>Creo, KiCad, Freerouting, FreeCAD, Blender, Python, Calibre</div><div><b>Files</b><a download href="assets/er-1-e-reader/project-files.zip">Everything in one zip</a></div><div><b>Source</b><a href="https://github.com/Varghese-Alen/er-1-e-reader" rel="noopener">Open on GitHub</a></div></div></div>
+
+<div class="grid art-body">
+<aside class="spec" aria-label="Project facts and contents"><dl><div><dt>Screen</dt><dd>7.8 inch e-paper</dd></div><div><dt>Size</dt><dd>136 × 215 × 14.2 mm</dd></div><div><dt>Weight</dt><dd>About 330 g</dd></div><div><dt>Printed parts</dt><dd>9</dd></div></dl>
+<ol class="toc"><li><a href="#er-why">01 A machine for reading</a></li><li><a href="#er-cover">02 Off means the cover</a></li><li><a href="#er-software">03 Software on a Swiss grid</a></li><li><a href="#er-inside">04 What is inside</a></li><li><a href="#er-board">05 One custom board</a></li><li><a href="#er-build">06 Print it, build it</a></li><li><a href="#er-next">07 What is still open</a></li></ol>
+</aside>
+<div class="prose"><p class="dv-note">The software runs on a computer today. The case and the board are designed and checked, but nobody has built the device yet. Weight and battery time are calculated.</p>
+
+<section><h2 id="er-why" tabindex="-1"><i aria-hidden="true">01</i><span>A machine for reading</span></h2>
+<p>A phone is good at everything, and that is the problem. This reader does one thing. It has no touch screen, no apps and no notifications.</p>
+<p>The look follows the small machines of Teenage Engineering: plain blocks, honest controls and one strong colour. The plum key is power. Everything else is quiet.</p>
+<figure><img alt="Close view of five round keys and the scroll dial below the screen" src="assets/er-1-e-reader/controls-light.webp" data-fw-light="assets/er-1-e-reader/controls-light.webp" data-fw-dark="assets/er-1-e-reader/controls-dark.webp" width="1600" height="1000" decoding="async" loading="lazy"><figcaption><span>Fig. 2</span><span>Turn the dial to move through pages and lists. The marks on the keys are pressed into the plastic, so they cannot wear off.</span></figcaption></figure></section>
+
+<section><h2 id="er-cover" tabindex="-1"><i aria-hidden="true">02</i><span>Off means the cover</span></h2>
+<p>E-paper keeps a picture without power. When you press the power key, the cover of your book fills the screen and stays there.</p>
+<p>After 15 quiet minutes the control board cuts the battery completely. The cover does not notice.</p>
+<figure><img alt="The reader switched off, showing a black and grey book cover" src="assets/er-1-e-reader/sleep-light.webp" data-fw-light="assets/er-1-e-reader/sleep-light.webp" data-fw-dark="assets/er-1-e-reader/sleep-dark.webp" width="1600" height="1280" decoding="async" loading="lazy"><figcaption><span>Fig. 3</span><span>Switched off. The book on this cover is invented.</span></figcaption></figure></section>
+
+<section><h2 id="er-software" tabindex="-1"><i aria-hidden="true">03</i><span>Software on a Swiss grid</span></h2>
+<p>I wrote the reader software in Python. It uses the fonts of this website, one strict grid, thin lines and a black bar for the line you are on. There is nothing else on the page.</p>
+<figure><img alt="Eight screens: library, page, menu, contents, go to, send books, cover and a PDF page" src="assets/er-1-e-reader/screens-light.webp" data-fw-light="assets/er-1-e-reader/screens-light.webp" data-fw-dark="assets/er-1-e-reader/screens-dark.webp" width="1660" height="1098" decoding="async" loading="lazy"><figcaption><span>Fig. 4</span><span>Real screenshots. The books are invented.</span></figcaption></figure>
+<ul class="dv-facts"><li><b>PDF</b>White margins are cut away, so the text is as large as it can be.</li><li><b>EPUB</b>Set line by line, with five text sizes.</li><li><b>Calibre</b>A button in Calibre sends books over Wi-Fi. Other formats become EPUB first.</li></ul>
+<p>The reader can also open a Calibre library directly. It only reads it and never changes it.</p></section>
+
+<section><h2 id="er-inside" tabindex="-1"><i aria-hidden="true">04</i><span>What is inside</span></h2>
+<p>A Raspberry Pi Zero 2 W runs the software. It sits behind the screen with the display board, the battery and a charger. All parts are ones you can buy.</p>
+<figure><img alt="All parts pulled apart, each with its name" src="assets/er-1-e-reader/parts-labelled-light.webp" data-fw-light="assets/er-1-e-reader/parts-labelled-light.webp" data-fw-dark="assets/er-1-e-reader/parts-labelled-dark.webp" width="1600" height="1260" decoding="async" loading="lazy"><figcaption><span>Fig. 5</span><span>From left to right: back plate, boards and battery, middle plate, control board, screen, front, keys and dial.</span></figcaption></figure>
+<figure><img alt="The reader from behind without its back plate, with boards and battery side by side" src="assets/er-1-e-reader/inside-light.webp" data-fw-light="assets/er-1-e-reader/inside-light.webp" data-fw-dark="assets/er-1-e-reader/inside-dark.webp" width="1600" height="1280" decoding="async" loading="lazy"><figcaption><span>Fig. 6</span><span>Without the back plate. The boards lie side by side to keep the case thin.</span></figcaption></figure></section>
+
+<section><h2 id="er-board" tabindex="-1"><i aria-hidden="true">05</i><span>One custom board</span></h2>
+<p>The keys, the dial sensor, the USB-C socket and the power switch share one board. The dial has no contacts that wear out. A small magnet turns above a sensor, and the sensor reads the angle.</p>
+<figure><img alt="The long control board with five key switches and the dial sensor" src="assets/er-1-e-reader/board-light.webp" data-fw-light="assets/er-1-e-reader/board-light.webp" data-fw-dark="assets/er-1-e-reader/board-dark.webp" width="1600" height="451" decoding="async" loading="lazy"><figcaption><span>Fig. 7</span><span>The control board, 127 mm wide. All parts are on one side, so a factory can place them in one go. The USB-C socket is not drawn: it sits on the gold pads at the lower edge.</span></figcaption></figure></section>
+
+<section><h2 id="er-build" tabindex="-1"><i aria-hidden="true">06</i><span>Print it, build it</span></h2>
+<p>Print the case in PETG. It is tough, takes screws well and stays firm in a warm room. PLA is fine for a first fit test. ASA is better if the reader lives in the sun.</p>
+<table class="data wide"><caption>What you need</caption><thead><tr><th scope="col">Group</th><th scope="col">Parts</th></tr></thead><tbody><tr><td>Buy</td><td>Waveshare 7.8 inch display, Raspberry Pi Zero 2 W, PowerBoost 1000C, 5000 mAh cell, bearing, magnet, screws</td></tr><tr><td>Print</td><td>Front, back, middle plate, five keys, dial. About 125 g</td></tr><tr><td>Order</td><td>One control board, two layers</td></tr><tr><td>Install</td><td>The reader software and the Calibre button, both free</td></tr></tbody></table></section>
+
+<section><h2 id="er-next" tabindex="-1"><i aria-hidden="true">07</i><span>What is still open</span></h2>
+<p>The computer says the parts fit. A real build has to prove it. The display ribbon must fold back behind the glass, and I have not held one yet. I also do not know how fast pages turn on the small computer.</p>
+<p>So the next step is simple: test the display on the table, print the middle plate, and fold the ribbon once by hand.</p>
+<p class="dv-files"><a download href="assets/er-1-e-reader/project-files.zip">Download the files</a><a href="https://github.com/Varghese-Alen/er-1-e-reader" rel="noopener">See it on GitHub</a></p>
+<p class="small">The hardware is shared under CERN-OHL-P-2.0, the reader software under MIT and the Calibre button under GPL-3.0. The look was inspired by Teenage Engineering. The project has no link to Teenage Engineering or Calibre.</p></section>
+</div></div></article>
 <article id="art-sheet-metal-pc-case" class="wrap art pcc-project" data-slug="sheet-metal-pc-case">
 <a class="back" href="#/projects">← All projects</a>
 <div class="grid art-head"><h1>Sheet metal PC case</h1><p class="lede">I designed a PC case around a simple idea: let the sheet metal do more of the work. The sides become feet, handles and vents; a single dark wrap ties the body together.</p><div class="meta"><div><b>Status</b>Digital prototype</div><div><b>Focus</b>Product and mechanical design</div><div><b>Files</b><a href="downloads/sheet-metal-pc-case-reference.zip">STEP reference package, 5.8 MB</a></div></div><figure class="pcc-figure pcc-hero"><img src="assets/pc-case-01-cover-dark.webp" srcset="assets/pc-case-01-cover-dark-800.webp 800w, assets/pc-case-01-cover-dark.webp 1600w" sizes="(max-width: 640px) calc(100vw - 36px), (max-width: 1024px) calc(100vw - 48px), 732px" data-pcc-light="assets/pc-case-01-cover-light.webp" data-pcc-dark="assets/pc-case-01-cover-dark.webp" data-pcc-light-srcset="assets/pc-case-01-cover-light-800.webp 800w, assets/pc-case-01-cover-light.webp 1600w" data-pcc-dark-srcset="assets/pc-case-01-cover-dark-800.webp 800w, assets/pc-case-01-cover-dark.webp 1600w" alt="Front three-quarter view of the almond and charcoal case" width="1600" height="1200" loading="eager" decoding="async"><figcaption><span>Fig. 1</span>A complete digital enclosure, built around a small family of folded parts.</figcaption></figure></div>
@@ -484,7 +532,7 @@
 
 <script src="pc-case.js?v=pccase-loop1"></script>
 <script src="assets/four-wing-flapping-robot/theme.js?v=airflow1"></script>
-<script src="app.js?v=abaja2"></script>
+<script src="app.js?v=er1"></script>
 <script src="desk-vacuum.js?v=3"></script>
 <script src="buggy.js?v=3"></script>
 <script src="video-controls.js?v=hover1"></script>
