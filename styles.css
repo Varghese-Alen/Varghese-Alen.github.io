@@ -1034,19 +1034,7 @@ main[data-page="about"] .ab-end{max-width:calc((100% - var(--abg)) * 3 / 12 + va
 @media(max-width:640px){#art-four-wing-flapping-robot .fw-figure figcaption{grid-template-columns:42px minmax(0,1fr);gap:10px;}#art-four-wing-flapping-robot .fw-notes{font-size:13px;}}
 @media(prefers-reduced-motion:reduce){#art-four-wing-flapping-robot *{scroll-behavior:auto!important;}}
 
-#art-four-wing-flapping-robot .art-head{align-items:start;}
-#art-four-wing-flapping-robot .art-head h1{grid-column:1/7;grid-row:1;font-size:clamp(32px,4.1vw,56px);}
-#art-four-wing-flapping-robot .art-head .lede{grid-column:1/7;grid-row:2;}
-#art-four-wing-flapping-robot .art-head .meta{grid-column:1/7;grid-row:3;display:flex;flex-wrap:wrap;gap:16px 28px;margin-top:10px;}
-#art-four-wing-flapping-robot .art-head .meta div+div{margin-top:0;}
-#art-four-wing-flapping-robot .fw-hero{grid-column:7/13;grid-row:1/4;margin:0;align-self:center;}
 #art-four-wing-flapping-robot .fw-figure figcaption>span:first-child{white-space:nowrap;}
-@media(max-width:1024px){
- #art-four-wing-flapping-robot .art-head h1{grid-column:1/13;grid-row:1;}
- #art-four-wing-flapping-robot .fw-hero{grid-column:1/13;grid-row:2;max-width:680px;width:100%;justify-self:center;}
- #art-four-wing-flapping-robot .art-head .lede{grid-column:1/13;grid-row:3;}
- #art-four-wing-flapping-robot .art-head .meta{grid-column:1/13;grid-row:4;}
-}
 
 #art-four-wing-flapping-robot .fw-figure figcaption .fw-caption-text{font:inherit;color:inherit;padding:0;white-space:normal;}
 #art-four-wing-flapping-robot .fw-figure video{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:var(--radius,6px);background:var(--bg);}
@@ -1177,5 +1165,23 @@ main[data-page="about"] .ab-end{padding-left:calc((100% - var(--abg)) * 5 / 12 +
   article.art figure img,article.art figure video,.rs-paper .rs-pic img{width:auto!important;height:auto!important;max-width:100%;max-height:calc(100vh - 90px);max-height:calc(100svh - 90px)}
   article.art .bg-film{width:min(100%,calc((100vh - 90px)*1.6));margin-inline:auto}
 }
-/* Room between the first picture's caption and the text when they stand in one column. */
-@media (max-width:1024px){#art-four-wing-flapping-robot .fw-hero{margin-bottom:28px}}
+
+/* Top of every project page: title, summary and facts on the left, one 4:3 picture on the right.
+   "#x" matches nothing; it only lets this one rule win over the styles of a single project. */
+article.art:not(.rs-art,#x) .art-head{align-items:start;grid-template-rows:auto auto 1fr}
+article.art:not(.rs-art,#x) .art-head h1{grid-column:1/7;grid-row:1;font-size:clamp(32px,4.1vw,56px);margin-bottom:44px}
+.nb{white-space:nowrap}
+article.art:not(.rs-art,#x) .art-head .lede{grid-column:1/7;grid-row:2}
+article.art:not(.rs-art,#x) .art-head .meta{grid-column:1/7;grid-row:3;display:flex;flex-wrap:wrap;gap:16px 28px;margin-top:28px}
+article.art:not(.rs-art,#x) .art-head .meta div+div{margin-top:0}
+article.art:not(.rs-art,#x) .art-head>figure{grid-column:7/13;grid-row:1/4;margin:0;align-self:center;min-width:0}
+article.art:not(.rs-art,#x) .art-head>figure img{aspect-ratio:4/3;object-fit:cover}
+@media (max-width:1024px){
+  article.art:not(.rs-art,#x) .art-head h1,article.art:not(.rs-art,#x) .art-head .lede,article.art:not(.rs-art,#x) .art-head .meta{grid-column:1/13}
+  article.art:not(.rs-art,#x) .art-head>figure{grid-column:1/13;grid-row:2;width:100%;max-width:680px;justify-self:center;margin-bottom:28px}
+  article.art:not(.rs-art,#x) .art-head{grid-template-rows:none}
+  article.art:not(.rs-art,#x) .art-head h1{margin-bottom:28px}
+  article.art:not(.rs-art,#x) .art-head .lede{grid-row:3}
+  article.art:not(.rs-art,#x) .art-head .meta{grid-row:4;margin-top:10px}
+}
+@media (orientation:landscape) and (max-width:1024px) and (max-height:500px){article.art:not(.rs-art,#x) .art-head>figure{max-width:none}}
