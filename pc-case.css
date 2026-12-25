@@ -37,7 +37,7 @@
 #art-sheet-metal-pc-case .pcc-figure figcaption span{white-space:nowrap;}
 @media(max-width:1024px){
  #art-sheet-metal-pc-case .art-head h1{grid-column:1/13;grid-row:1;}
- #art-sheet-metal-pc-case .pcc-hero{grid-column:1/13;grid-row:2;max-width:680px;width:100%;justify-self:center;}
+ #art-sheet-metal-pc-case .pcc-hero{grid-column:1/13;grid-row:2;margin-bottom:28px;max-width:680px;width:100%;justify-self:center;}
  #art-sheet-metal-pc-case .art-head .lede{grid-column:1/13;grid-row:3;}
  #art-sheet-metal-pc-case .art-head .meta{grid-column:1/13;grid-row:4;}
 }

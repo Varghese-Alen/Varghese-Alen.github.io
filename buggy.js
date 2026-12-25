@@ -36,7 +36,7 @@
       var page=new DOMParser().parseFromString(r[0],'text/html'),D=JSON.parse(page.getElementById('manual-data').textContent),root=doc.shadowRoot||doc.attachShadow({mode:'open'});
       D.make.forEach(function(row){row[8]=row[8].replace(/href="([^"]+)"/g,function(m,u){return'href="'+fix(u)+'"'})});
       var css=document.createElement('style');css.textContent=page.querySelector('style').textContent.replace(/:root\{[^}]*\}/,'')+
-        ':host{display:block;color:var(--ink);font:17px/1.6 var(--sans)}.no{display:none}h1,h2.title{font-size:clamp(34px,4vw,52px)}.pic img{background:#F9F4EA}a{color:inherit}';
+        ':host{display:block;color:var(--ink);font:17px/1.6 var(--sans)}.no{display:none}h1,h2.title{font-size:clamp(34px,4vw,52px)}.pic img{background:#F9F4EA}a{color:inherit}@media(orientation:landscape) and (max-width:1024px){.pic img,.pic video{width:auto;max-width:100%;max-height:calc(100vh - 90px)}}';
       root.replaceChildren(css);
       ids.forEach(function(id){var c=page.getElementById(id);if(!c)return;['src','href','poster'].forEach(function(n){c.querySelectorAll('['+n+']').forEach(function(x){x.setAttribute(n,fix(x.getAttribute(n)))})});c.hidden=true;root.appendChild(document.importNode(c,true))});
       return window.abajaManual(root,D,true);
