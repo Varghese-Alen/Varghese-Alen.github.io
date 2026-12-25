@@ -162,14 +162,11 @@ section:last-of-type{border-bottom:0}
 .what .ic{width:24px;height:24px;fill:none;stroke:var(--ink-3);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;align-self:center;transition:stroke .2s ease}
 @media (max-width:640px){.latest3 a{grid-template-columns:1fr auto;gap:2px var(--gutter)}.latest3 .ld{grid-column:1/3}.latest3 .lt{grid-column:1}.latest3 .lk{grid-column:2;grid-row:2}}
 /* projects grid */
-.pfilter{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;margin-bottom:40px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
-.pfilter button{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);padding:4px 0;border-bottom:1px solid transparent;white-space:nowrap}
-.pfilter button:hover{color:var(--ink)}
-.pfilter button.on{color:var(--ink);border-bottom-color:var(--red)}
-.pfilter .cnt{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px var(--gutter)}
+/* rows of three; the first two or four projects are larger, so the last row is always full */
+.pgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:64px var(--gutter)}
+.pgrid .pc{grid-column:span 2}
+.pgrid .pc:first-child:nth-last-child(3n+2),.pgrid .pc:first-child:nth-last-child(3n+2)+.pc,.pgrid .pc:first-child:nth-last-child(3n+1),.pgrid .pc:first-child:nth-last-child(3n+1)~.pc:nth-child(-n+4){grid-column:span 3}
 .pc{display:flex;flex-direction:column}
-.pc.hide{display:none}
 .pc .plate,.pc .pstat{margin-bottom:16px}
 .pstat{display:grid;align-content:center;justify-items:center;gap:6px;aspect-ratio:4/3;border:1px solid var(--rule-2);border-radius:var(--radius);background:var(--surface);padding:0 12px;text-align:center}
 .pstat b{font-family:var(--display);font-weight:400;font-size:clamp(38px,4.4vw,58px);line-height:1;color:var(--ink)}
@@ -182,12 +179,11 @@ section:last-of-type{border-bottom:0}
 .pc-tags{margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .pc:hover .pc-t{text-decoration:underline;text-underline-offset:4px}
 .pc:hover .pc-tags{color:var(--red)}
-@media (max-width:1024px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+/* upright tablets: two in a row, and the newest across the full width when the number is odd */
+@media (max-width:1024px) and (orientation:portrait){.pgrid .pc.pc.pc.pc.pc{grid-column:span 3}.pgrid .pc.pc.pc.pc.pc:first-child:nth-last-child(odd){grid-column:1/-1}}
 @media (max-width:640px){
-  .pgrid{grid-template-columns:1fr;gap:44px}
-  .pfilter{gap:10px 22px}
-  .pfilter button{letter-spacing:.12em}
-  .pfilter .cnt{display:none}
+  .pgrid{gap:44px}
+  .pgrid .pc.pc.pc.pc.pc.pc{grid-column:1/-1}
 }
 /* blogs */
 .notes a.note:hover h3{text-decoration:underline;text-underline-offset:4px}
