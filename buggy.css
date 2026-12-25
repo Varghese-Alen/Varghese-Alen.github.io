@@ -100,3 +100,5 @@
 @media(max-width:640px){.bg-pin[href$="autonomy"]{top:16%!important}}
 .bg-more img{align-self:stretch}
 #art-drive-by-wire-buggy .bg-sub{font:400 clamp(24px,2.6vw,30px)/1.25 var(--display);margin:40px 0 12px}
+@media(max-width:360px){.prose .bg-more a,.prose .bg-mores .bg-more a{gap:12px;padding-right:10px}.bg-more img,.bg-mores .bg-more img{width:84px}.bg-more b,.bg-mores .bg-more b{font-size:16px;min-width:0}}
+@media(orientation:landscape) and (max-height:500px) and (max-width:1024px){.bg-pin{padding:4px 8px;font-size:11.5px;pointer-events:none}.bg-pin::after{margin-left:-5px;border-width:5px 5px 0}.bg-pin[href$="autonomy"]{top:16%!important}.bg-pause{right:8px;bottom:8px;padding:0 14px;font-size:13px}}

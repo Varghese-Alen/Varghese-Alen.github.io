@@ -1002,7 +1002,7 @@ main[data-page="about"] .ab-end{max-width:calc((100% - var(--abg)) * 3 / 12 + va
 @media (max-width:640px){
   .ab-chb .cred-grid{row-gap:36px}
   .cred img{width:80px;height:80px}
-  .cred-big img{width:132px;height:132px}
+  .cred-big img{width:132px;height:auto}
   .cred span{font-size:12.5px}
   .cred-big span{font-size:13.5px}
   .cred a{padding:0 4px}
@@ -1175,3 +1175,11 @@ main[data-page="about"] .ab-end{padding-left:calc((100% - var(--abg)) * 5 / 12 +
 .scene .hb2{stroke:var(--ink);stroke-width:1.4px;stroke-linecap:round}
 .scene .hb{stroke:var(--ink);stroke-width:2px;stroke-linecap:round}
 .scene .holo .gh{opacity:.5}
+
+/* Phones and small tablets held sideways: a whole picture or video fits on the screen. */
+@media (orientation:landscape) and (max-width:1024px){
+  article.art figure img,article.art figure video,.rs-paper .rs-pic img{width:auto!important;height:auto!important;max-width:100%;max-height:calc(100vh - 90px);max-height:calc(100svh - 90px)}
+  article.art .bg-film{width:min(100%,calc((100vh - 90px)*1.6));margin-inline:auto}
+}
+/* Room between the first picture's caption and the text when they stand in one column. */
+@media (max-width:1024px){#art-four-wing-flapping-robot .fw-hero{margin-bottom:28px}}

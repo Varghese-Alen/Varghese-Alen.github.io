@@ -120,6 +120,7 @@ section.wrap.rs-sec{border-bottom:0}
 }
 @media (max-width:640px){
   .rs-pair,.rs-data,.rs-lab-top{grid-template-columns:minmax(0,1fr)}
+  .rs-art .prose .data{min-width:0}.rs-art .prose .data caption{text-align:left}
   .rs-key{grid-template-columns:minmax(0,1fr)}.rs-key div,.rs-key div+div{padding:14px 0;border-left:0}.rs-key div+div{border-top:1px solid var(--rule)}
   .rs-lab{padding:14px}.rs-abs{padding:20px 18px}
   .rs-lab text,.rs-chart text{font-size:13px}
