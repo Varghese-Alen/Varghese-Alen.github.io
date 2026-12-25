@@ -99,3 +99,4 @@
 @media(prefers-reduced-motion:reduce){.bg-more i,.bg-more img,.bg-pin,.bg-pic img{transition:none}.bg-go::after,.bg-all li{animation:none}}
 @media(max-width:640px){.bg-pin[href$="autonomy"]{top:16%!important}}
 .bg-more img{align-self:stretch}
+#art-drive-by-wire-buggy .bg-sub{font:400 clamp(24px,2.6vw,30px)/1.25 var(--display);margin:40px 0 12px}
