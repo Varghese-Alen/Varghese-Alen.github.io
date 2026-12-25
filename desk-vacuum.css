@@ -39,4 +39,6 @@
 #art-open-source-e-reader .prose .tscroll .data{margin:0}
 #art-open-source-e-reader .prose .data caption{text-align:left;font-size:15px;color:var(--ink);padding-bottom:8px}
 #art-open-source-e-reader .prose .data td:first-child{min-width:120px}
-#art-open-source-e-reader .prose .data td:nth-child(3),#art-open-source-e-reader .prose .data th:nth-child(3){white-space:nowrap;padding-right:0}
+#art-open-source-e-reader .prose .data td:nth-child(3):last-child,#art-open-source-e-reader .prose .data th:nth-child(3):last-child{white-space:nowrap;padding-right:0}
+#art-open-source-e-reader .prose #er-print~.tscroll .data{min-width:600px}
+#art-open-source-e-reader .prose .data code{white-space:nowrap}
