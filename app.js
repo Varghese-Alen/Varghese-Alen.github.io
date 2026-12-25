@@ -30,7 +30,7 @@
     document.querySelectorAll('.flapper-study video').forEach(function(v){if(!v.closest('.art.open'))v.pause()});
     if(slug==='four-wing-flapping-robot'){document.title='Four wing flapping robot · '+baseTitle;var title=document.getElementById('flapper-title');if(title)title.focus({preventScroll:true});}
   }
-  var REL=[{k:'2026-12-25',d:'25 Dec 2026',t:'Open source e-reader',kind:'Log',h:'#/project/open-source-e-reader'},{k:'2026-12-25',d:'25 Dec 2026',t:'aBAJA, the autonomous (driverless) buggy',kind:'Log',h:'#/project/drive-by-wire-buggy'},{k:'2026-12-23',d:'23 Dec 2026',t:'Handheld desk vacuum',kind:'Log',h:'#/project/handheld-desk-vacuum'},{k:"2026-11-21",d:"21 Nov 2026",t:"Four wing flapping robot",kind:"Log",h:"#/project/four-wing-flapping-robot"}];
+  var REL=[{k:'2026-12-25',d:'25 Dec 2026',t:'e-reader (Open source)',kind:'Log',h:'#/project/open-source-e-reader'},{k:'2026-12-25',d:'25 Dec 2026',t:'aBaja SAE India, the autonomous buggy',kind:'Log',h:'#/project/drive-by-wire-buggy'},{k:'2026-12-23',d:'23 Dec 2026',t:'Handheld desk vacuum Cleaner',kind:'Log',h:'#/project/handheld-desk-vacuum'},{k:"2026-11-21",d:"21 Nov 2026",t:"Four wing flapping robot",kind:"Log",h:"#/project/four-wing-flapping-robot"}];
   REL.push({k:'2026-10-19',d:'19 Oct 2026',t:'Sheet metal PC case',kind:'Log',h:'#/project/sheet-metal-pc-case'});
   /* home glimpses: an index of the latest projects; pointing at a row swaps the picture above it */
   (function(){

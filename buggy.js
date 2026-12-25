@@ -48,12 +48,12 @@
     var m=location.hash.match(/^#\/project\/drive-by-wire-buggy\/([a-z]+)/),id=m&&ids.indexOf(m[1])>=0?m[1]:'',now=id?'chapter':m&&m[1]==='details'?'details':'',was=mode;mode=now;
     art.classList.toggle('reading',!!now);read.hidden=now!=='chapter';all.hidden=now!=='details';
     if(!id){if(doc.shadowRoot)doc.shadowRoot.querySelectorAll('video').forEach(function(v){v.pause()});
-      if(now)document.title='All the details · aBAJA · '+siteTitle;
+      if(now)document.title='All the details · aBaja · '+siteTitle;
       if(was&&was!==now&&art.classList.contains('open')){var t=/^#bg-/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,places[now]||0)}
       if(now&&was!=='chapter')document.getElementById('bg-all').focus({preventScroll:true});return}
     var n=ids.indexOf(id);links.forEach(function(a,i){if(i===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});sel.value=id;
     step(read.querySelector('.bg-prev'),ids[n-1],'Before');step(read.querySelector('.bg-next'),ids[n+1],'Next');
-    document.title=links[n].textContent+' · aBAJA · '+siteTitle;
+    document.title=links[n].textContent+' · aBaja · '+siteTitle;
     manual().then(function(show){if(mode!=='chapter'||sel.value!==id)return;doc.shadowRoot.querySelectorAll('video').forEach(function(v){v.pause()});var s=show(id),h=s.querySelector('h2.title');if(h)h.focus({preventScroll:true})})
       .catch(function(){if(!doc.shadowRoot)doc.innerHTML='<p>This chapter did not load. Check your connection and try again, or <a href="https://github.com/Varghese-Alen/drive-by-wire-buggy">read it on GitHub</a>.</p>'});
   }
