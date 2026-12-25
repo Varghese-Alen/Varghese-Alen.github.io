@@ -1,5 +1,4 @@
 /* Handheld desk vacuum. Uses only the site's own colour and font variables. */
-.dv-study .dv-hero{grid-column:1/13;margin:0 0 34px}
 .dv-study section+section{margin-top:64px}
 .dv-study figure{margin:34px 0 38px}
 .dv-study figure img{display:block;width:100%;height:auto;border-radius:var(--radius,6px);background:var(--bg)}
