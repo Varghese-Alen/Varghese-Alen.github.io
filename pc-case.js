@@ -24,7 +24,7 @@
   new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['data-theme']});
   new MutationObserver(function(changes){if(changes.some(function(c){return c.addedNodes.length}))schedule()}).observe(document.body,{childList:true,subtree:true});
   apply();
-  var video=document.querySelector('#art-sheet-metal-pc-case video');
+  var video=document.querySelector('#art-sheet-metal-pc-case .pcc-motion video');
   if(!video)return;
   var article=video.closest('article');
   var reduced=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};

@@ -2,9 +2,22 @@
   var pages=document.querySelectorAll('main.page'),arts=document.querySelectorAll('article.art');
   var navs=document.querySelectorAll('.menu a[data-nav]');
   var baseTitle=document.title;
+  /* A project opens on its landing page. "/full" at the end of the address, or a link into the text, opens everything. */
+  function setFull(h){
+    var m=h.match(/^#\/(?:project|research)\/([^\/]+)(?:\/(.+))?$/),t=document.getElementById(h.slice(1));
+    arts.forEach(function(a){
+      var q=a.querySelector('.quick');if(!q)return;
+      if(t&&a.contains(t)&&!q.contains(t))a.classList.add('full');
+      else if(m&&m[1]===a.dataset.slug){
+        if(m[2]==='full')a.classList.add('full');
+        else if(!m[2]&&!a.classList.contains('reading'))a.classList.remove('full');
+      }else if(!t)a.classList.remove('full');
+    });
+    return !!m&&m[2]==='full';
+  }
   function route(){
     var h=location.hash||'#/';
-    var tgt=document.getElementById(h.replace('#',''));
+    var tgt=document.getElementById(h.replace('#','')),full=setFull(h);
     var study=tgt&&tgt.closest('#art-four-wing-flapping-robot');
     if(study){pages.forEach(function(p){p.classList.remove('open')});arts.forEach(function(a){a.classList.toggle('open',a===study)});document.body.classList.remove('is-home','is-contact');navs.forEach(function(a){a.classList.toggle('on',a.dataset.nav==='projects')});document.title='Four wing flapping robot · '+baseTitle;requestAnimationFrame(function(){tgt.focus({preventScroll:true});tgt.scrollIntoView()});return;}
     var paper=tgt&&tgt.closest('.rs-art:not(.open)');
@@ -27,23 +40,46 @@
     var pageTitles={projects:'Projects',research:'Research',blogs:'Blogs',about:'About',contact:'Contact'};
     if(slug){var heading=document.querySelector('article.art[data-slug="'+slug+'"] h1');document.title=(heading?heading.textContent.trim()+' · ':'')+baseTitle;}
     else document.title=pageTitles[name]?pageTitles[name]+' · '+baseTitle:baseTitle;
+    var start=full&&slug&&document.querySelector('article.art.open .qk-full');
+    if(start){start.focus({preventScroll:true});start.scrollIntoView();requestAnimationFrame(function(){if(start.offsetParent)start.scrollIntoView()})}
     document.querySelectorAll('.flapper-study video').forEach(function(v){if(!v.closest('.art.open'))v.pause()});
-    if(slug==='four-wing-flapping-robot'){document.title='Four wing flapping robot · '+baseTitle;var title=document.getElementById('flapper-title');if(title)title.focus({preventScroll:true});}
+    if(slug==='four-wing-flapping-robot'){document.title='Four wing flapping robot · '+baseTitle;var title=document.getElementById('flapper-title');if(title&&!full)title.focus({preventScroll:true});}
   }
+  /* Pinned on the home page, in this order. Use the address of any project, paper or blog. Pinned work is left out of Glimpses. */
+  var PINS=['#/project/four-wing-flapping-robot','#/project/drive-by-wire-buggy'];
   var REL=[{k:'2026-12-25',d:'25 Dec 2026',t:'Open source e-reader',kind:'Log',h:'#/project/open-source-e-reader'},{k:'2026-12-25',d:'25 Dec 2026',t:'aBaja SAE India, the autonomous buggy',kind:'Log',h:'#/project/drive-by-wire-buggy'},{k:'2026-12-23',d:'23 Dec 2026',t:'Handheld desk vacuum cleaner',kind:'Log',h:'#/project/handheld-desk-vacuum'},{k:"2026-11-21",d:"21 Nov 2026",t:"Four wing flapping robot",kind:"Log",h:"#/project/four-wing-flapping-robot"}];
   REL.push({k:'2026-10-19',d:'19 Oct 2026',t:'Sheet metal PC case',kind:'Log',h:'#/project/sheet-metal-pc-case'});
-  /* home glimpses: an index of the latest projects; pointing at a row swaps the picture above it */
+  /* home: the pinned work, as small cards */
+  (function(){
+    function el(tag,cls,t){var e=document.createElement(tag);if(cls)e.className=cls;if(t!=null)e.textContent=t;return e}
+    function each(q,f){return [].slice.call(document.querySelectorAll(q)).map(f)}
+    var all=each('.pgrid .pc',function(c){var tm=c.querySelector('time');
+      return{h:c.getAttribute('href'),d:tm.textContent,t:c.querySelector('.pc-t').textContent,kind:'Project',im:c.querySelector('img')}})
+      .concat(each('.rs-paper',function(p){return{h:p.querySelector('h2 a').getAttribute('href'),d:p.getAttribute('data-d'),t:p.getAttribute('data-t'),kind:'Research',im:p.querySelector('img')}}))
+      .concat(REL.filter(function(r){return r.kind==='Blog'}));
+    function item(x){
+      var a=el('a','hm-i'),pic=el('span','hm-p'),tx=el('span','hm-x');a.href=x.h;
+      if(x.im){var im=x.im.cloneNode();im.alt='';im.loading='lazy';im.sizes='200px';pic.appendChild(im)}
+      tx.appendChild(el('span','hm-n',x.t));tx.appendChild(el('span','hm-d',x.kind+', '+x.d));
+      a.appendChild(pic);a.appendChild(tx);return a;
+    }
+    function fill(name,items){var box=document.querySelector('[data-home="'+name+'"]');if(!box)return;
+      items.forEach(function(x){box.appendChild(item(x))});box.parentNode.hidden=!items.length}
+    fill('pins',PINS.map(function(h){return all.filter(function(x){return x.h===h})[0]}).filter(Boolean));
+  })();
+  /* home glimpses: an index of the five latest projects that are not pinned; pointing at a row swaps the picture above it */
   (function(){
     function el(tag,cls,t){var e=document.createElement(tag);if(cls)e.className=cls;if(t!=null)e.textContent=t;return e}
     function pad(n){return(n<10?'0':'')+n}
     var cards=[].slice.call(document.querySelectorAll('.pgrid .pc')).map(function(c){var tm=c.querySelector('time'),im=c.querySelector('img');
-      return{h:c.getAttribute('href'),k:tm?tm.getAttribute('datetime'):'',d:tm?tm.textContent:'',t:(c.querySelector('.pc-t')||{}).textContent||'',img:im?im.getAttribute('src'):'',alt:im?im.getAttribute('alt'):''}})
+      return{el:c,im:im,h:c.getAttribute('href'),k:tm?tm.getAttribute('datetime'):'',d:tm?tm.textContent:'',t:(c.querySelector('.pc-t')||{}).textContent||'',img:im?im.getAttribute('src'):'',alt:im?im.getAttribute('alt'):''}})
       .sort(function(x,y){return x.k===y.k?0:x.k<y.k?1:-1});
     var cnt=document.querySelector('[data-gl="count"]');if(cnt)cnt.textContent=cards.length+(cards.length===1?' build log':' build logs');
     function row(n,t,d,href){var li=el('li'),a=el('a');a.href=href;a.appendChild(el('span','ix-n',pad(n)));a.appendChild(el('span','ix-t',t));a.appendChild(el('span','ix-d',d));a.appendChild(el('i','','→'));li.appendChild(a);return li}
-    var list=document.querySelector('[data-gl="projects"]'),pv=document.querySelector('[data-gl="preview"]'),top=cards.slice(0,3),cur=0;
+    function unpinned(x){return PINS.indexOf(x.h)<0}
+    var list=document.querySelector('[data-gl="projects"]'),pv=document.querySelector('[data-gl="preview"]'),top=cards.filter(unpinned).slice(0,5),cur=0;
     if(list&&pv&&top.length){
-      var pvc=pv.querySelector('.gl-pvc'),imgs=top.map(function(c){var im=el('img');im.src=c.img;im.alt='';im.decoding='async';pv.appendChild(im);return im});
+      var pvc=pv.querySelector('.gl-pvc'),imgs=top.map(function(c){var im=c.im?c.im.cloneNode():el('img');im.alt='';im.removeAttribute('loading');im.sizes='(max-width: 900px) 100vw, 320px';pv.appendChild(im);return im});
       var links=top.map(function(c,i){var li=row(i+1,c.t,c.d,c.h);list.appendChild(li);return li.firstChild});
       function act(i){cur=i;imgs.forEach(function(m,j){m.classList.toggle('on',j===i)});links.forEach(function(a,j){a.classList.toggle('on',j===i)});pvc.textContent=pad(i+1)+' / '+pad(top.length)}
       links.forEach(function(a,i){a.addEventListener('pointerenter',function(){act(i)});a.addEventListener('focus',function(){act(i)})});
@@ -51,15 +87,20 @@
       act(0);
     }else if(pv)pv.style.display='none';
     var bl=document.querySelector('[data-gl="blogs"]');
-    if(bl){var posts=REL.filter(function(r){return r.kind==='Blog'}).sort(function(x,y){return x.k<y.k?1:-1}).slice(0,3);
+    if(bl){var posts=REL.filter(function(r){return r.kind==='Blog'&&unpinned(r)}).sort(function(x,y){return x.k<y.k?1:-1}).slice(0,5);
       if(!posts.length){var li=el('li','gl-empty');li.appendChild(el('span','',bl.getAttribute('data-empty')));bl.appendChild(li)}
       posts.forEach(function(r,i){bl.appendChild(row(i+1,r.t,r.d,r.h))})}
+    var rl=document.querySelector('[data-gl="research"]');
+    if(rl)[].slice.call(rl.children).filter(function(li){return !unpinned({h:li.querySelector('a').getAttribute('href')})}).forEach(function(li){rl.removeChild(li)});
+    /* a part with everything pinned has nothing left to show, so it steps aside and the rest are numbered again */
+    var parts=[[list,top.length],[rl,rl&&rl.children.length],[bl,bl&&(bl.children.length&&!(bl.querySelector('.gl-empty')&&REL.some(function(r){return r.kind==='Blog'})))]],no=0;
+    parts.forEach(function(p){var s=p[0]&&p[0].closest('.sw');if(!s)return;s.hidden=!p[1];if(p[1])s.querySelector('.sw-i').textContent=pad(++no)});
   })();
   /* Home shows the About intro, then a link to the full About page */
   (function(){
     var src=document.querySelector('main[data-page="about"]'),home=document.querySelector('[data-story-home]');if(!src||!home)return;
     [].slice.call(src.querySelectorAll('[data-teaser]')).forEach(function(p){var c=p.cloneNode(true);c.removeAttribute('data-teaser');home.appendChild(c)});
-    var l=document.createElement('a');l.className='more-btn';l.href='#/about';l.innerHTML='<span>Keep reading</span><i aria-hidden="true">→</i>';home.appendChild(l);
+    var l=document.createElement('a');l.className='more-btn';l.href='#/about';l.innerHTML='<span>Get to know me <small>See my experience and skills</small></span><i aria-hidden="true">→</i>';home.appendChild(l);
   })();
   /* About: chapters you switch between (tabs). Arrow keys, Home and End move between them. */
   (function(){

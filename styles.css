@@ -1191,3 +1191,129 @@ article.art:not(.rs-art,#x) .art-head>figure img{aspect-ratio:4/3;object-fit:cov
 @media (hover:hover){.pgrid .pc.pc:hover{border-color:var(--ink-3)}}
 .pgrid .pc.pc:focus-visible{border-color:var(--ink)}
 @media (max-width:640px){.pgrid{gap:20px}.pgrid .pc.pc{padding-bottom:22px;border-radius:16px}.pgrid .pc.pc .pc-top,.pgrid .pc.pc .pc-t{margin-left:18px;margin-right:18px}.pgrid .pc.pc .pc-top{margin-top:18px}}
+
+/* Every project opens as a landing page: a short overview, one big picture and a few highlights.
+   Projects only, not the research papers. The facts at the top and the full text follow once they are asked for. */
+article.art:not(.full):not(.reading)>.quick~*{display:none}
+article.art.reading>.quick,article.art.reading>.qk-full{display:none}
+article.art:not(.rs-art,#x):not(.full) .art-head .meta{display:none}
+article.art.full:not(.rs-art,#x) .art-head .qk-acts{display:none}
+article.art:not(.rs-art,#x) .qk-acts{grid-column:1/7;grid-row:3;display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+.quick{padding:72px 0 96px}
+.quick h2,.qk-full h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,2.8vw,38px);line-height:1.2;color:var(--ink)}
+.qk-over{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:36px 8%;align-items:center}
+.qk-over p{margin:18px 0 0;font-size:21px;line-height:1.6;color:var(--body);max-width:56ch}
+.qk-over ul{margin:0;padding:0;list-style:none;display:grid;gap:22px}
+.qk-over li{font-size:17px;line-height:1.4;color:var(--ink-2)}
+.qk-over li b{display:block;font-family:var(--display);font-weight:400;font-size:44px;line-height:1.1;color:var(--ink)}
+.quick figure{margin:0;min-width:0}
+.quick img,.quick video{display:block;width:100%;height:auto;border-radius:var(--radius);background:var(--bg)}
+.qk-big{margin-top:72px}
+.quick .qk-big img,.quick .qk-big video{max-height:min(78vh,700px);object-fit:contain}
+.qk-big>div{margin-top:22px}
+.qk-big p,.qk-tile p{margin:10px 0 0;font-size:19px;line-height:1.5;color:var(--body);max-width:62ch}
+.qk-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px var(--gutter);margin-top:72px}
+.qk-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.quick .qk-tile img,.quick .qk-tile video{aspect-ratio:4/3!important;object-fit:contain}
+.bg-study .quick .qk-tile img,.bg-study .quick .qk-tile video{aspect-ratio:16/9!important;object-fit:cover}
+.qk-tile>div{margin-top:18px}
+.quick .qk-tile h2{font-size:clamp(24px,2.1vw,28px)}
+.qk-tile p{font-size:18px;max-width:44ch}
+.qk-tile p a,.qk-full a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ink-3)}
+.qk-full a{padding:10px 0;margin:-10px 0}
+.qk-more{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;margin-top:88px;padding:32px 36px;border:1px solid var(--rule-2);border-radius:18px}
+.qk-more p{margin:8px 0 0;font-size:17px;line-height:1.5;color:var(--ink-2)}
+.qk-go,.qk-alt{flex:none;display:flex;align-items:center;gap:14px;min-height:56px;padding:0 28px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none}
+.qk-go{background:var(--rouge);color:var(--band-ink)}
+.qk-alt{color:var(--ink);border:1px solid var(--ink-3)}
+.qk-go::after{content:"\2193";font-size:19px;line-height:1}
+.qk-go:hover,.qk-alt:hover{text-decoration:underline;text-underline-offset:4px}
+.qk-go:focus-visible,.qk-alt:focus-visible,.qk-full a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+article.art.full .qk-more{display:none}
+.qk-full{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 28px;padding:28px 0 8px;scroll-margin-top:72px;outline:0}
+.bg-study .qk-full{padding-bottom:28px}
+@media (max-width:1024px){
+  article.art:not(.rs-art,#x) .qk-acts{grid-column:1/13;grid-row:4;margin-top:20px}
+}
+@media (max-width:760px){
+  .quick{padding:48px 0 64px}
+  .qk-over{grid-template-columns:minmax(0,1fr)}
+  .qk-over p{margin-top:12px;font-size:18px}
+  .qk-over ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .qk-over li{font-size:14px}
+  .qk-over li b{font-size:28px;margin-bottom:4px;white-space:nowrap}
+  .qk-big,.qk-tiles{margin-top:56px}
+  .qk-tiles,.qk-tiles.n3{grid-template-columns:minmax(0,1fr);gap:48px}
+  .qk-big p,.qk-tile p{font-size:18px}
+  .qk-go,.qk-alt{padding:0 22px;font-size:17px;min-height:52px}
+  .qk-more{flex-direction:column;align-items:stretch;margin-top:64px;padding:26px 22px}
+  .qk-more .qk-go{justify-content:center}
+}
+
+/* Home: Pinned, as small cards above Glimpses */
+.hm{max-width:800px;margin:72px auto 0}
+.hm+.glimpses{margin-top:88px}
+.hm[hidden]{display:none}
+.hm-t{margin:0 0 18px;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,34px);line-height:1.1;color:var(--ink)}
+.hm-i{display:grid;align-items:center;color:var(--ink);min-width:0}
+.hm-p{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px;background:var(--surface)}
+.hm-p img{display:block;width:100%;height:100%;object-fit:cover}
+.hm-x{display:grid;gap:4px;min-width:0}
+.hm-n{font-family:var(--display);font-size:20px;line-height:1.25}
+.hm-d{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.hm-i:hover .hm-n{color:var(--red)}
+.hm-i:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.hm-pins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.hm-pins .hm-i{grid-template-columns:150px minmax(0,1fr);gap:18px;padding-right:16px;border:1px solid var(--rule-2);border-radius:16px;overflow:hidden;transition:border-color .25s}
+.hm-pins .hm-p{border-radius:0}
+@media (hover:hover){.hm-pins .hm-i:hover{border-color:var(--ink-3)}}
+@media (max-width:640px){
+  .hm{margin-top:56px}
+  .hm+.glimpses{margin-top:64px}
+  .hm-pins{grid-template-columns:minmax(0,1fr);gap:14px}
+  .hm-pins .hm-i{grid-template-columns:124px minmax(0,1fr);gap:16px}
+  .hm-n{font-size:19px}
+}
+
+/* Glimpses: a part with nothing left to show steps aside; the picture counter stays readable in both themes */
+.glimpses .sw[hidden]{display:none}
+.glimpses .sw[hidden]+.sw{margin-top:0}
+.gl-pvc{padding:3px 8px;border-radius:6px;background:var(--bg);color:var(--ink)}
+
+/* Glimpses, kept short: a smaller picture and tighter rows for the projects */
+.gl-split{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.gl-split .gl-ix a{padding:9px 0 10px;row-gap:1px}
+.glimpses .sw+.sw{margin-top:52px}
+.glimpses .sw-l{margin-bottom:20px}
+/* Home, Research: one low card per paper, a small picture on the left and the words on the right */
+.gl-cards{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.gl-card{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;border:1px solid var(--rule-2);border-radius:16px;overflow:hidden;color:var(--ink);transition:border-color .25s}
+@media (hover:hover){.gl-card:hover{border-color:var(--ink-3)}}
+.gl-card:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.gl-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.gl-ct{display:flex;flex-direction:column;gap:6px;padding:14px 24px 14px 20px;min-width:0}
+.gl-ct .ix-t{font-family:var(--display);font-size:22px;line-height:1.25;color:var(--ink)}
+.gl-cs{font-size:15px;line-height:1.45;color:var(--ink-2)}
+@media (max-width:640px){
+  .gl-split{grid-template-columns:minmax(0,1fr)}
+  .glimpses .sw+.sw{margin-top:44px}
+  .gl-card{grid-template-columns:112px minmax(0,1fr)}
+  .gl-ct{padding:14px 16px 14px 12px}
+  .gl-ct .ix-t{font-size:19px}
+  .gl-cs{font-size:14px}
+}
+
+/* Home: the button to the About page, in the heading font. The arrow nudges; on hover the plum sweeps across. */
+.more-btn{margin-top:28px;padding:13px 26px;border:2px solid var(--rs-a);border-radius:999px;font-family:var(--display);font-weight:700;font-size:21px;line-height:1.2;color:var(--rs-a);background:linear-gradient(var(--rouge),var(--rouge)) no-repeat 0 0/0 100%;transition:background-size .45s cubic-bezier(.2,.7,.2,1),border-color .25s ease,color .25s ease}
+/* this font's bold is barely heavier than its regular, so a thin outline thickens the letters */
+.more-btn span,.more-btn i{-webkit-text-stroke:.7px currentColor}
+.more-btn{gap:20px}
+.more-btn small{display:block;margin-top:3px;font-family:var(--font);font-weight:400;font-size:14px;line-height:1.3;-webkit-text-stroke:0;color:var(--ink-2)}
+.more-btn i{animation:more-nudge 1.8s ease-in-out infinite}
+.more-btn:hover,.more-btn:focus-visible{background-size:100% 100%;border-color:var(--rouge);color:var(--band-ink)}
+.more-btn:hover small,.more-btn:focus-visible small{color:inherit}
+.more-btn:hover i,.more-btn:focus-visible i{color:inherit;transform:none;animation-duration:.9s}
+.more-btn:focus-visible{outline-color:var(--rs-a)}
+@keyframes more-nudge{0%,55%,100%{transform:translateX(0)}75%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.more-btn{transition:none}.more-btn i{animation:none}}
+@media (max-width:640px){.more-btn{padding:12px 24px}}

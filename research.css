@@ -115,7 +115,7 @@ section.wrap.rs-sec{border-bottom:0}
 .rs-big button{position:sticky;float:right;top:8px;right:8px;margin:8px 8px -54px 0;z-index:2;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--rule-2);font-size:20px}
 .rs-big.paper{width:min(1000px,96vw)}
 @media (max-width:1024px){
-  .rs-paper{grid-template-columns:minmax(0,1fr)}
+
   .rs-art .art-head h1,.rs-auth,.rs-dates{grid-column:1/13}.rs-dates{margin-top:18px}
 }
 @media (max-width:640px){
@@ -131,3 +131,9 @@ section.wrap.rs-sec{border-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){.rs-pic img,.rs-btn,.rs-tip{transition:none!important}}
 @media print{.topbar,.gt,footer,.rs-bar,.rs-acts,.rs-aside{display:none!important}}
+/* Research page: each paper sits in one rectangular card with all its details. The picture stays beside the words; only phones stack them. */
+.rs-paper{padding:32px 40px 32px 28px;border:1px solid var(--rule-2);border-radius:18px;transition:border-color .25s}
+.rs-paper+.rs-paper{margin-top:24px}
+@media (hover:hover){.rs-paper:hover{border-color:var(--ink-3)}}
+@media (max-width:1024px){.rs-paper{padding:24px;gap:24px}}
+@media (max-width:680px){.rs-paper{grid-template-columns:minmax(0,1fr);padding:18px 18px 22px;gap:18px;border-radius:16px}}
