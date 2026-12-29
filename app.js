@@ -74,7 +74,7 @@
     var cards=[].slice.call(document.querySelectorAll('.pgrid .pc')).map(function(c){var tm=c.querySelector('time'),im=c.querySelector('img');
       return{el:c,im:im,h:c.getAttribute('href'),k:tm?tm.getAttribute('datetime'):'',d:tm?tm.textContent:'',t:(c.querySelector('.pc-t')||{}).textContent||'',img:im?im.getAttribute('src'):'',alt:im?im.getAttribute('alt'):''}})
       .sort(function(x,y){return x.k===y.k?0:x.k<y.k?1:-1});
-    var cnt=document.querySelector('[data-gl="count"]');if(cnt)cnt.textContent=cards.length+(cards.length===1?' build log':' build logs');
+    var cnt=document.querySelector('[data-gl="count"]');if(cnt)cnt.textContent=cards.length+(cards.length===1?' project':' projects');
     function row(n,t,d,href){var li=el('li'),a=el('a');a.href=href;a.appendChild(el('span','ix-n',pad(n)));a.appendChild(el('span','ix-t',t));a.appendChild(el('span','ix-d',d));a.appendChild(el('i','','→'));li.appendChild(a);return li}
     function unpinned(x){return PINS.indexOf(x.h)<0}
     var list=document.querySelector('[data-gl="projects"]'),pv=document.querySelector('[data-gl="preview"]'),top=cards.filter(unpinned).slice(0,5),cur=0;

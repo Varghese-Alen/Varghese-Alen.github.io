@@ -2,7 +2,7 @@
 
 Mechanical engineer designing robotic and mechatronic machines, from first idea to tested prototype.
 
-This repository is the source of my engineering notebook: build logs, project write ups and my profile.
+This repository is the source of my engineering notebook: project write ups, research and my profile.
 
 **Live site:** [varghese-alen.github.io](https://varghese-alen.github.io)
 
