@@ -3,7 +3,7 @@
   --bg:#101211;
   --ink:#E7D4BB;
   --ink-2:#9A8C74;
-  --ink-3:#5F5649;
+  --ink-3:#8A7D66;
   --rule:#26261F;
   --rule-2:#3B3A30;
   --surface:#1A1B17;
@@ -36,7 +36,7 @@
   --bg:#F2EADC;
   --ink:#101211;
   --ink-2:#5F5649;
-  --ink-3:#7A6D57;
+  --ink-3:#71644F;
   --rule:#E3D7C3;
   --rule-2:#CFC0A6;
   --surface:#EADFCC;
@@ -623,7 +623,7 @@ body.is-home footer .fbar{max-width:var(--hw);margin:0 auto}
 .fico a:hover,.fico a:focus-visible{color:var(--ink);background:rgba(var(--ink-rgb),.08);transform:translateY(-2px)}
 .fico a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .fbase{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:48px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3)}
-.fup{padding:6px 0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;transition:color .25s ease}
+.fup{min-height:44px;margin:-7px 0;padding:6px 0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;transition:color .25s ease}
 .fup i{display:inline-block;margin-left:6px;font-style:normal;transition:transform .3s ease}
 .fup:hover,.fup:focus-visible{color:var(--red)}.fup:hover i,.fup:focus-visible i{transform:translateY(-3px)}
 .fup:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}

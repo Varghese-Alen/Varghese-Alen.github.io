@@ -45,7 +45,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arapey:ital@1&family=Lato:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=wide1">
+<link rel="stylesheet" href="styles.css?v=read1">
 <link rel="stylesheet" href="pc-case.css?v=heads1">
 <link rel="stylesheet" href="desk-vacuum.css?v=6">
 <link rel="stylesheet" href="buggy.css?v=10">
@@ -478,7 +478,7 @@ sudo reboot</code></pre>
 <h3 class="bg-sub">Now it drives itself, on the computer</h3><p>I built a dirt track simulator and let the buggy drive alone. It sees only through its two cameras. It finds the track, picks a path, steers and brakes, and the same safety program I wrote for the real buggy checks every move.</p><figure class="dv-clip"><video controls muted loop playsinline preload="none" poster="assets/drive-by-wire-buggy/self-driving-poster.webp" width="1280" height="720" aria-label="The buggy driving itself on dirt tracks, stopping for a log and for a person"><source src="assets/drive-by-wire-buggy/self-driving.mp4" type="video/mp4"></video><figcaption><span>Fig. 14</span><span>Four of its test drives, on tracks it had never seen. Simulation, not a real buggy.</span></figcaption></figure><p>In 98 test drives it never hit anything. But it is nervous. On clear tracks it finished only 11 out of 20, mostly because it took a bush or a tree trunk for a person and stopped. Real photos still confuse it, so it is not ready for a real track.</p><p>The best part was a mistake it found. My safety program let go of the steering whenever the brake eased off slowly. All my earlier tests had missed that. It is fixed now.</p><p class="bg-more"><a href="#/project/drive-by-wire-buggy/autonomy"><img src="assets/drive-by-wire-buggy/tiles/autonomy.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Sensors, computers and driving modes</b><i aria-hidden="true"></i></a></p></section>
 
 <section><h2 id="bg-found" tabindex="-1"><i aria-hidden="true">08</i><span>What the simulation told me</span></h2>
-<p>I drove the buggy through a sudden lane change on the computer, a little faster each time, until it failed. Then I built it again in a second program, Adams, to see if both would agree.</p><figure class="dv-clip"><video controls muted loop playsinline preload="none" poster="assets/drive-by-wire-buggy/lane-change-poster.webp" width="1280" height="722" aria-label="The buggy making a double lane change between cones"><source src="assets/drive-by-wire-buggy/lane-change.mp4" type="video/mp4"></video><figcaption><span>Fig. 15</span><span>The lane change at the fastest speed it could manage without leaving the lane.</span></figcaption></figure><div class="tscroll"><table class="data"><thead><tr><th scope="col">Test</th><th scope="col">MATLAB</th><th scope="col">Adams</th></tr></thead><tbody><tr><td>Fastest clean lane change</td><td>26 km/h</td><td>26 km/h</td></tr><tr><td>Front wheel lift over a bump</td><td>98 mm</td><td>93 mm</td></tr><tr><td>Hardest hit on that bump</td><td>7.2 g</td><td>6.0 g</td></tr></tbody></table></div>
+<p>I drove the buggy through a sudden lane change on the computer, a little faster each time, until it failed. Then I built it again in a second program, Adams, to see if both would agree.</p><figure class="dv-clip"><video controls muted loop playsinline preload="none" poster="assets/drive-by-wire-buggy/lane-change-poster.webp" width="1280" height="722" aria-label="The buggy making a double lane change between cones"><source src="assets/drive-by-wire-buggy/lane-change.mp4?v=2" type="video/mp4"></video><figcaption><span>Fig. 15</span><span>The lane change at the fastest speed it could manage without leaving the lane.</span></figcaption></figure><div class="tscroll"><table class="data"><thead><tr><th scope="col">Test</th><th scope="col">MATLAB</th><th scope="col">Adams</th></tr></thead><tbody><tr><td>Fastest clean lane change</td><td>26 km/h</td><td>26 km/h</td></tr><tr><td>Front wheel lift over a bump</td><td>98 mm</td><td>93 mm</td></tr><tr><td>Hardest hit on that bump</td><td>7.2 g</td><td>6.0 g</td></tr></tbody></table></div>
 <p>At first the bump results were far apart. The two programs had different spring stops and dampers. Once both used the same ones, they came close. It taught me how much a small guess can change an answer.</p><p class="bg-more"><a href="#/project/drive-by-wire-buggy/simulation"><img src="assets/drive-by-wire-buggy/tiles/simulation.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><b>All simulations, camera tests and IPG CarMaker</b><i aria-hidden="true"></i></a></p></section>
 
 <section><h2 id="bg-guess" tabindex="-1"><i aria-hidden="true">09</i><span>What I assumed</span></h2>
@@ -793,8 +793,8 @@ sudo reboot</code></pre>
   </div>
 </footer>
 
-<script src="pc-case.js?v=quick1"></script>
-<script src="assets/four-wing-flapping-robot/theme.js?v=airflow1"></script>
+<script src="pc-case.js?v=lazy1"></script>
+<script src="assets/four-wing-flapping-robot/theme.js?v=lazy1"></script>
 <script src="app.js?v=land2"></script>
 <script src="desk-vacuum.js?v=3"></script>
 <script src="buggy.js?v=5"></script>

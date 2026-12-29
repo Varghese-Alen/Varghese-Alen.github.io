@@ -22,14 +22,16 @@
       var src=v.getAttribute('data-fw-'+theme),source=v.querySelector('source');
       v.poster=v.getAttribute('data-fw-'+theme+'-poster');
       if(source.getAttribute('src')===src)return;
-      var playing=!v.paused&&!v.ended,time=v.currentTime||0,version=(v._themeVersion||0)+1;v._themeVersion=version;
+      var playing=!v.paused&&!v.ended,started=playing||v.readyState>0,time=v.currentTime||0,version=(v._themeVersion||0)+1;v._themeVersion=version;
       v._fwSwap=true;v.pause();v._fwSwap=false;source.setAttribute('src',src);
       v.addEventListener('loadedmetadata',function(){
         if(v._themeVersion!==version)return;
         v.currentTime=Math.min(time,Math.max(0,v.duration-.01));
         if(playing&&v.closest('.art.open')&&!document.hidden){var p=v.play();if(p&&p.catch)p.catch(function(){})}
       },{once:true});
-      v.load();
+      /* Setting src keeps preload="none"; load() would start the download before anyone opens the project. */
+      if(started)v.preload='metadata';
+      v.src=src;
     });
   }
   function schedule(){if(!queued){queued=true;requestAnimationFrame(apply)}}

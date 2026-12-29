@@ -76,7 +76,7 @@
     if(wasPlaying){video._pccSwap=true;autoActive=false;video.pause()}
     source.setAttribute('src',src);
     var link=video.querySelector('a');if(link)link.setAttribute('href',src);
-    if(!started){video.load();video._pccSwap=false;return}
+    if(!started){video.src=src;video._pccSwap=false;return}
     video.preload='metadata';
     video.addEventListener('loadedmetadata',function(){
       if(video._pccTheme!==version)return;
@@ -84,7 +84,7 @@
       if(time){video._pccSeek=true;video.currentTime=Math.min(time,Math.max(0,video.duration-.01))}
       if(wasPlaying){if(wasAuto)update();else{expectedPlays++;var p=video.play();if(p&&p.catch)p.catch(function(){expectedPlays=Math.max(0,expectedPlays-1)})}}
     },{once:true});
-    video.load();
+    video.src=src;
   };
   videoTheme(root.getAttribute('data-theme')==='light'?'light':'dark');
   document.addEventListener('visibilitychange',function(){if(document.hidden)pause();else update()});
