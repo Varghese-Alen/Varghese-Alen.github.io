@@ -25,6 +25,7 @@
   --mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
   --gutter:24px;
   --max:1320px;
+  --hw:clamp(800px,calc((100vh - 250px)*1.84),1040px); /* home page column: up to 1040px, less on short screens so the drawing and the first words fit */
   --radius:6px;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -429,7 +430,7 @@ body.is-home .topbar .bar{max-width:none;width:min(800px,calc(100% - 2 * var(--g
   body.is-home .topbar .bar{margin-top:18px;padding-top:18px}
 }
 /* wider column so the bigger picture and the heading sit side by side */
-#top .story,#top .what,#top .latest3{max-width:800px}
+#top .story,#top .what,#top .latest3{max-width:var(--hw)}
 /* =========================================================
    Hero workbench scene: styles
    Needs the colour variables --bg, --ink and --rule-2 from :root
@@ -546,7 +547,7 @@ body.is-home .topbar .bar{max-width:none;width:min(800px,calc(100% - 2 * var(--g
 .topbar .bar{position:relative;display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:0}
 .topbar .brand,.topbar .menu-btn{pointer-events:auto}
 body.is-home{--top:128px}
-body.is-home .topbar .bar{max-width:none;width:min(800px,calc(100% - 2 * var(--gutter)));margin:0 auto;padding:16px 0 0;border:0}
+body.is-home .topbar .bar{max-width:none;width:min(calc(var(--max) - 2 * var(--gutter)),calc(100% - 2 * var(--gutter)));margin:0 auto;padding:16px 0 0;border:0}
 #top .hero{border-bottom:0}
 .menu-btn{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(var(--ink-rgb),.42);background:rgba(var(--bg-rgb),.55);color:var(--ink);cursor:pointer;padding:0;transition:border-color .3s ease,transform .6s cubic-bezier(.76,0,.24,1)}
 .menu-btn span{position:absolute;left:12px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .55s cubic-bezier(.76,0,.24,1),width .3s ease,opacity .25s ease,top .55s cubic-bezier(.76,0,.24,1)}
@@ -612,7 +613,7 @@ html.menu-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.pv-panel,.menu.open .pv-panel,.pv{transition:none!important}}
 /* footer: quiet and minimal */
 footer.wrap{border-top:0;padding-top:96px;padding-bottom:40px}
-body.is-home footer .fbar{max-width:800px;margin:0 auto}
+body.is-home footer .fbar{max-width:var(--hw);margin:0 auto}
 .frow{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap}
 .ftag{margin:0;max-width:26ch;font-family:var(--accent);font-style:italic;font-size:clamp(19px,2.2vw,23px);line-height:1.3;color:var(--ink-2)}
 .fico{list-style:none;margin:0 -10px 0 0;padding:0;display:flex;gap:4px}
@@ -748,7 +749,7 @@ body.is-home footer .fbar{max-width:800px;margin:0 auto}
 .sw-r{min-width:0}
 
 /* ---------- Glimpses ---------- */
-.glimpses{max-width:800px;margin:120px auto 0}
+.glimpses{max-width:var(--hw);margin:120px auto 0}
 .gl-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;margin:0 0 28px}
 .gl-title{font-family:var(--display);font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;letter-spacing:-.02em}
 .gl-lead{font-family:var(--accent);font-style:italic;font-size:clamp(18px,1.8vw,21px);line-height:1.3;color:var(--ink-2)}
@@ -773,7 +774,7 @@ body.is-home footer .fbar{max-width:800px;margin:0 auto}
 
 /* ---------- Contact block above the footer (not on the Contact page) ---------- */
 .gt{max-width:var(--max);margin:128px auto 0;padding:0 var(--gutter)}
-body.is-home .gt{max-width:calc(800px + 2 * var(--gutter))}
+body.is-home .gt{max-width:calc(var(--hw) + 2 * var(--gutter))}
 body.is-contact .gt{display:none}
 body:not(.is-home) .gt .sw-i{display:none}
 .gt-a{position:relative;display:block;padding:0 64px 8px 0}
@@ -1297,7 +1298,7 @@ article.art.pulled{animation:ss-up .7s cubic-bezier(.2,.7,.2,1) both}
 }
 
 /* Home: Pinned, as small cards above Glimpses */
-.hm{max-width:800px;margin:72px auto 0}
+.hm{max-width:var(--hw);margin:72px auto 0}
 .hm+.glimpses{margin-top:88px}
 .hm[hidden]{display:none}
 .hm-t{margin:0 0 18px;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,34px);line-height:1.1;color:var(--ink)}
@@ -1476,3 +1477,6 @@ main[data-page="about"] .ab-title{grid-row:1;align-self:end}
 .more-btn:hover .go-a,.more-btn:focus-visible .go-a{stroke:var(--rouge);animation-duration:1.3s}
 @media (prefers-reduced-motion:reduce){.go-a{animation:none}}
 @media (max-width:640px){.go{width:32px;height:32px;margin-right:-6px}}
+
+/* Home: the greeting grows with the drawing */
+@media (min-width:1100px){#top .hero > h1{font-size:calc(var(--hw)*.075)}}
