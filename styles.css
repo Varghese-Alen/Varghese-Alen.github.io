@@ -1480,3 +1480,6 @@ main[data-page="about"] .ab-title{grid-row:1;align-self:end}
 
 /* Home: the greeting grows with the drawing */
 @media (min-width:1100px){#top .hero > h1{font-size:calc(var(--hw)*.075)}}
+
+/* The name in the header is drawn (tools/make_name.py in the hub). It takes the same room as the text did. */
+.topbar .brand svg{display:block;width:auto;height:.62em;margin:.29em 0}
