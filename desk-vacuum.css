@@ -72,6 +72,7 @@
 .prose .nd-phones>div{display:grid;grid-template-columns:repeat(2,minmax(0,250px));gap:clamp(12px,3vw,28px)}
 .prose .nd-phones img{display:block;width:100%;height:auto;aspect-ratio:640/1386;border-radius:clamp(16px,3.4vw,28px);border:1px solid var(--rule-2)}
 .dv-study .nd-fix{min-width:0;width:100%;table-layout:fixed}.dv-study .nd-fix td{vertical-align:top;white-space:normal;line-height:1.5}.dv-study .nd-fix td:first-child{color:var(--ink-2)}
+.nd-study .prose h3{margin:44px 0 14px}
 .nd-film .nd-v{position:relative;width:fit-content;max-width:100%}
 .nd-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius,6px);background:#f1e9db}
 .nd-play{position:absolute;inset:0;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:var(--radius,6px);-webkit-tap-highlight-color:transparent}
