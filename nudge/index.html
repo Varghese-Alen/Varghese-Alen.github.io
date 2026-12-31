@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<title>Nudge</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="theme-color" content="#0b0c0c">
+<meta property="og:title" content="Nudge">
+<meta property="og:description" content="A small screen that shows the next turn. How to use it.">
+<script>try{if(localStorage.getItem("nudge-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}try{if(sessionStorage.nudge)document.documentElement.classList.add("seen");sessionStorage.nudge=1}catch(e){}</script>
+<meta name="description" content="How to use Nudge: the dial, pairing, starting a ride, and what every screen, alert and sign means.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Inter;src:url(Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0c0c);--ink:light-dark(#111213,#f1f2f2);--mute:light-dark(#5b5f63,#a3a7aa);--soft:light-dark(#efeff0,#1b1d1e);--line:light-dark(#d6d8d9,#303335)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+section,header,footer,nav{padding-inline:max(5vw,18px,env(safe-area-inset-left),env(safe-area-inset-right),(100% - 1160px)/2)}
+section{padding-block:clamp(44px,6vw,84px);border-top:1px solid var(--line)}
+h1,h2,h3,p,ol{margin:0;padding:0}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.02;letter-spacing:-.035em}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-.03em}
+h3{font-size:19px;line-height:1.25}
+p{color:var(--mute)}h2+p{margin-top:8px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:-10px;overscroll-behavior-x:contain}
+nav a{flex:none;color:inherit;text-decoration:none;font-weight:600;font-size:15px;padding:14px 10px;min-height:44px}nav a:hover{text-decoration:underline}
+header{background:#0b0c0c;color:#fff;color-scheme:dark;padding-block:clamp(28px,4vw,56px)}
+header>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,6vw,90px);align-items:center}
+header p{color:#b9bdc0}
+#how{display:grid;margin-top:30px}
+#how button{font:inherit;color:inherit;text-align:left;background:none;border:0;border-top:1px solid #303335;padding:15px 14px;cursor:pointer;display:grid;gap:1px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#how button:active{background:#25282a}#how [aria-pressed=true]:active{background:#fff}
+@media(hover:hover){#how button:not([aria-pressed=true]):hover{background:#1b1d1e;border-radius:16px}}
+#how b{font-size:21px;line-height:1.25}#how span{color:#b9bdc0;font-size:16px}
+#how [aria-pressed=true]{background:#fff;color:#111213;border-radius:16px;border-color:transparent}#how [aria-pressed=true] span{color:#44484b}@media(min-width:621px) and (min-height:521px){#how [aria-pressed=true]+button{border-color:transparent}}
+:focus-visible{outline:3px solid #d0202c;outline-offset:2px}
+#device{position:relative;width:clamp(200px,27vw,300px);aspect-ratio:50/95}
+#device svg{position:absolute;inset:0;width:100%;height:100%}
+#device img{position:absolute;left:9.6%;top:8.21%;width:70.56%;height:auto;image-rendering:auto}
+#ring circle{opacity:.12}#ring .on{opacity:1}
+#knob{transform-origin:25px 80.4px;transition:transform .4s}
+@keyframes blink{50%{opacity:.1}}.blink{animation:blink 1s steps(1) infinite}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}#knob{transition:none}html{scroll-behavior:auto}}
+.grid{display:grid;gap:34px 22px;margin-top:32px;padding:0;list-style:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid li{display:flex;flex-direction:column;gap:4px}
+.shot{display:block;background:#060605;border-radius:22px;padding:13px 11px;margin-bottom:10px;box-shadow:inset 0 0 0 1px #3a3d3f}.shot img{display:block;width:100%;height:auto}
+.grid p{font-size:16px;line-height:1.4}
+.later h3:after{content:"Coming later";display:block;font-size:14px;font-weight:600;color:#d0202c}
+:root .later h3:after{color:light-dark(#b81823,#ff6b73)}
+.rows{margin-top:28px;border-bottom:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 24px;border-top:1px solid var(--line);padding:16px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.two div{background:var(--soft);border-radius:24px;padding:24px}.two ol{padding-left:22px;margin-top:10px}.two li{padding:3px 0}
+footer{padding-block:36px;border-top:1px solid var(--line);font-size:15px}
+footer a{color:inherit;display:inline-block;padding-block:10px;margin-block:-10px}
+@media(max-width:1000px){.rows div{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
+@media(max-width:760px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.rows div{grid-template-columns:1fr}.grid{gap:28px 16px}
+nav{-webkit-mask:linear-gradient(90deg,#000 88%,#0003);mask:linear-gradient(90deg,#000 88%,#0003)}}
+@media(max-width:620px) and (orientation:portrait){header{padding-block:24px 20px}header>div,.say{display:contents}header{display:grid;justify-items:center}header>div>*,.say>*{justify-self:stretch;text-align:center}
+#device{width:min(158px,20vh);min-width:128px;margin:18px auto;order:1;justify-self:center}#how{order:2;width:100%;margin:0;grid-template-columns:1fr 1fr;gap:8px}
+#how button{border:1px solid #303335;border-radius:16px;padding:12px;align-content:start;min-height:84px}#how b{font-size:17px}#how span{font-size:14px;line-height:1.3}}
+@media(max-height:520px) and (orientation:landscape){header{padding-block:18px}h1{font-size:32px}#device{width:min(27vw,46vh)}#how{margin-top:14px;grid-template-columns:1fr 1fr;gap:8px}
+#how button{border:1px solid #303335;border-radius:16px;padding:10px 12px;align-content:start}#how b{font-size:17px}#how span{font-size:14px;line-height:1.3}nav{position:static}html{scroll-padding-top:0}}
+@media print{nav{display:none}.grid li{break-inside:avoid}}
+/* The Nudge name on top, and a short opening: the dial lights fill once, then the page appears */
+.brand{display:flex;align-items:center;gap:10px;width:max-content;margin-bottom:clamp(20px,3vw,40px);color:#fff;font-weight:700;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:8px;box-shadow:0 0 0 1px #303335}
+#intro{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:22px;background:#0b0c0c;color:#fff;font-weight:700;font-size:34px;letter-spacing:-.03em;pointer-events:none;animation:in-out .45s 1.25s ease forwards}
+#intro svg{width:92px;height:92px}
+#intro circle{fill:#fff;opacity:.14;animation:in-lit .01s linear forwards;animation-delay:calc(.15s + var(--i)*.075s)}
+@keyframes in-lit{to{opacity:1}}
+@keyframes in-out{to{opacity:0;visibility:hidden}}
+.seen #intro{display:none}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+@media print{#intro{display:none}}
+@media(max-width:620px) and (orientation:portrait){.brand{margin:0 0 18px;font-size:18px}}
+@media(max-height:520px) and (orientation:landscape){.brand{margin-bottom:12px;font-size:17px}.brand img{width:24px;height:24px}}
+/* Light and dark: the top section follows the switch too. Dark is the first look. */
+header{background:var(--bg);color:var(--ink);color-scheme:inherit}
+header p,#how span{color:var(--mute)}
+#how button{border-color:var(--line)}
+#how button:active{background:var(--line)}
+#how [aria-pressed=true],#how [aria-pressed=true]:active{background:var(--ink);color:var(--bg);border-color:transparent}
+#how [aria-pressed=true] span{color:light-dark(#c9cccd,#44484b)}
+@media(hover:hover){#how button:not([aria-pressed=true]):hover{background:var(--soft)}}
+#device svg{filter:drop-shadow(0 18px 22px light-dark(rgb(0 0 0/.22),transparent))}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(20px,3vw,40px)}
+.top .brand{margin:0;color:inherit}
+#mode{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#mode svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){#mode:hover{background:var(--soft)}}
+[data-theme=dark] #mode .moon,[data-theme=light] #mode .sun{display:none}
+#intro{background:var(--bg);color:var(--ink)}
+#intro circle{fill:currentColor}
+@media(max-width:620px) and (orientation:portrait){.top{justify-self:stretch;margin:-6px 0 14px}}
+@media(max-height:520px) and (orientation:landscape){header{padding-block:14px}.top{margin:0 0 8px}#device{width:min(27vw,39vh)}}
+@media print{:root,:root[data-theme]{color-scheme:light}#mode{display:none}}
+/* Short clips: turn the dial or pick a question, and one clip plays on the page. */
+.cl{display:grid;grid-template:"list dial play" auto "list now play" 1fr / minmax(0,1fr) minmax(0,330px) minmax(0,300px);gap:22px clamp(28px,4vw,56px);margin-top:34px;align-items:start}
+.cl button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cl-q{grid-area:list;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#watch .cl-q li{margin:0;border-bottom:1px solid var(--line)}
+#watch .cl-q button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:44px;padding:7px 0;text-align:left;font-weight:600;font-size:16px;line-height:1.3;transition:padding .2s}
+.cl-q small{flex:none;font-size:14px;font-weight:400;opacity:.8}
+#watch .cl-q [aria-current=true]{color:light-dark(#b81823,#ff6670);padding-left:14px;box-shadow:inset 4px 0 light-dark(#b81823,#e2434d)}
+@media(hover:hover){#watch .cl-q button:hover{padding-left:14px}}
+.cl-d{grid-area:dial;position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:#0b0c0c;box-shadow:inset 0 0 0 4px light-dark(#c3c6c8,#5b5f62)}
+.cl-d .l{position:absolute;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;color:#9a9fa2;display:grid;place-items:center;transition:background .2s,color .2s}
+.cl-d .l svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cl-d .l:hover{color:#fff}.cl-d .l.on{background:#fff;color:#0b0c0c;box-shadow:0 0 22px #fff7}
+.cl-d .l.on::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#e2434d calc(var(--f,0)*1turn),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+.cl .cl-k{position:absolute;inset:23%;border-radius:50%;cursor:grab;touch-action:none}.cl-k:active{cursor:grabbing}
+.cl-k>svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}.cl-k.drag>svg{transition:none}
+.cl-n{grid-area:now;text-align:center}.cl-n b{display:block;font-size:22px;line-height:1.2;letter-spacing:-.02em}#watch .cl-n p{margin:8px 0 0;font-size:16px;line-height:1.45}
+.cl-p{grid-area:play;width:min(100%,max(180px,(100svh - 120px)*.643));margin:0 auto}
+.cl-v{position:relative;aspect-ratio:27/42;border-radius:26px;overflow:hidden;background:#070809;box-shadow:0 0 0 1px light-dark(transparent,#303335)}
+.cl-v video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.cl .cl-b{position:absolute;inset:0;width:100%;display:grid;place-items:center}.cl-b span{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#fff;color:#0b0c0c;box-shadow:0 6px 24px #0009}.cl-b svg{width:22px;height:26px;margin-left:5px;fill:currentColor}
+.cl-v.run .cl-b span,.cl-b:has(+.cl-e:not([hidden])) span{visibility:hidden}
+.cl-e{position:absolute;inset:0;display:grid;align-content:center;gap:12px;padding:22px;background:#070809e0}.cl-e[hidden]{display:none}
+#watch .cl-e button{min-height:50px;padding:10px 16px;border-radius:25px;background:#fff;color:#0b0c0c;font-weight:700;font-size:16px;line-height:1.25}#watch .cl-e button+button{background:none;color:#fff;box-shadow:inset 0 0 0 1px #888}
+.cl-t{display:flex;align-items:center;gap:12px;margin-top:8px}
+.cl-t input{flex:1;min-width:0;height:44px;margin:0;accent-color:light-dark(#b81823,#e2434d);cursor:pointer}
+#watch .cl-t button{min-height:44px;padding:0 4px;font-size:15px;font-weight:600;white-space:nowrap}
+@media(max-width:1000px){.cl{grid-template:"dial play" auto "now play" 1fr "list list" auto / minmax(0,1fr) minmax(0,300px)}.cl-d{max-width:360px;margin:auto}.cl-q{columns:2;column-gap:32px;border:0}.cl-q li{break-inside:avoid}}
+@media(max-width:620px){.cl{grid-template:"play now" auto "dial dial" auto "list list" auto / minmax(0,1.6fr) minmax(0,1fr);gap:20px 16px;margin-top:22px}.cl-n{text-align:left;align-self:center}.cl-n b{font-size:19px}#watch .cl-n p{font-size:15px}.cl-d{max-width:290px}.cl-q{columns:1;border-top:1px solid var(--line)}.cl-b span{width:56px;height:56px}.cl-b svg{width:17px;height:20px;margin-left:4px}.cl-e{padding:12px}.cl-v{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.cl *{transition:none!important}}
+</style></head><body>
+<div id="intro" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50.0" cy="10.0" r="3.4" style="--i:0"/><circle cx="70.0" cy="15.4" r="3.4" style="--i:1"/><circle cx="84.6" cy="30.0" r="3.4" style="--i:2"/><circle cx="90.0" cy="50.0" r="3.4" style="--i:3"/><circle cx="84.6" cy="70.0" r="3.4" style="--i:4"/><circle cx="70.0" cy="84.6" r="3.4" style="--i:5"/><circle cx="50.0" cy="90.0" r="3.4" style="--i:6"/><circle cx="30.0" cy="84.6" r="3.4" style="--i:7"/><circle cx="15.4" cy="70.0" r="3.4" style="--i:8"/><circle cx="10.0" cy="50.0" r="3.4" style="--i:9"/><circle cx="15.4" cy="30.0" r="3.4" style="--i:10"/><circle cx="30.0" cy="15.4" r="3.4" style="--i:11"/></svg>Nudge</div>
+<header><span class="top"><a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">Nudge</a><button id="mode" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></span><div><div class="say"><h1>How to use Nudge</h1><p>One dial does everything. Tap each one to see it.</p>
+<div id="how" role="group" aria-label="The dial"></div></div>
+<div id="device"><svg viewBox="0 0 50 95" aria-hidden="true"><defs><linearGradient id="al"><stop offset="0" stop-color="#8f9396"/><stop offset=".12" stop-color="#d5d7d9"/><stop offset=".88" stop-color="#c3c6c8"/><stop offset="1" stop-color="#808487"/></linearGradient><linearGradient id="kn" x2="0" y2="1"><stop offset="0" stop-color="#dfe1e2"/><stop offset="1" stop-color="#a4a8ab"/></linearGradient><linearGradient id="dish" x2="0" y2="1"><stop offset="0" stop-color="#74797c"/><stop offset="1" stop-color="#eceeef"/></linearGradient></defs>
+<rect width="50" height="95" rx="8" fill="url(#al)"/><rect x="1" y="1" width="48" height="93" rx="7" fill="#ebecec"/><rect x="4.1" y="7.1" width="41.8" height="60.2" rx=".8" fill="#060605"/><g id="rim" fill="#060605"></g><circle cx="25" cy="80.4" r="7.95" fill="#000"/><g id="ring" fill="#fff"></g><g id="knob"><path id="edge" fill="url(#kn)"/><circle cx="25" cy="78.5" r="3.7" fill="url(#dish)"/><rect x="24.6" y="73.5" width=".8" height="1.5" rx=".3" fill="#d0202c"/></g></svg>
+<img id="now" width="240" height="400" src="screens/15-map.png" alt=""></div></div></header>
+<nav aria-label="Pages"><div><a href="#pair">Pair</a><a href="#ride">Ride</a><a href="#screens">Screens</a><a href="#alerts">Alerts</a><a href="#signs">Signs</a><a href="#help">Help</a><a href="#settings">Settings</a></div></nav>
+
+<section id="watch"><h2>See how it works</h2><p>Short videos. Tap one.</p></section>
+<section id="pair"><h2>Pair your phone</h2><p>Only once. After that, Nudge connects by itself.</p><ol class="grid four" id="g-pair"></ol></section>
+<section id="ride"><h2>Start a ride</h2>
+<div class="two"><div><h3>Android</h3><ol><li>In Nudge, press <b>Choose in Google Maps</b>.</li><li>Open a place and press <b>Share</b>.</li><li>Choose <b>Nudge</b>.</li><li>Press <b>Start</b>.</li></ol></div>
+<div><h3>iPhone</h3><ol><li>In Nudge, press <b>Choose in Google Maps</b>.</li><li>Open a place, press <b>Share</b>, then <b>Copy link</b>.</li><li>Go back to Nudge and press <b>Paste</b>.</li><li>Press <b>Start</b>.</li></ol></div></div>
+<p style="margin-top:20px">Then put the phone in your pocket.</p></section>
+<section id="screens"><h2>Screens on the dial</h2><p>Turn the dial to change. Choose which ones you want under Dial in the app.</p><ul class="grid" id="g-screens"></ul></section>
+<section id="alerts"><h2>Alerts</h2><p>They show for a few seconds. A close turn always comes first.</p><ul class="grid" id="g-alerts"></ul></section>
+<section id="signs"><h2>Road signs</h2><p>Small on the map, big about 1 km before. Only on roads we have checked, so no sign does not mean a safe road.</p><ul class="grid" id="g-signs"></ul></section>
+<section id="help"><h2>What does this mean?</h2><ul class="grid" id="g-help"></ul></section>
+<section id="settings"><h2>Settings in the app</h2><div class="rows" id="rows"></div></section>
+<footer><p>Nudge is still being built and tested. Road signs and your own eyes come first. Set the ride before you go, not while riding. When you park, take Nudge with you.</p><p>Directions: Google Maps. Some road signs: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p><p>Designed by <a href="https://varghese-alen.github.io/">Alen Mammen Varghese</a>.</p></footer>
+<script>{
+const $=i=>document.getElementById(i),pic=(f,t)=>`<span class="shot"><img src="screens/${f}.png" width="240" height="400" loading="lazy" alt="Nudge shows: ${t}"></span>`
+const fill=(id,list)=>$(id).innerHTML=list.map(([f,t,p,later])=>`<li${later?' class="later"':''}>${pic(f,t)}<h3>${t}</h3><p>${p}</p></li>`).join('')
+fill('g-pair',[['57-to-pair','1. Hold the dial','For 10 seconds, until the lights blink.'],['59-pairing','2. Choose your Nudge','Open the app. Press the name you see on the screen.'],['61-code','3. Type the code','Your phone asks for the 6 numbers.'],['62-connected','4. Connected','Only this phone can connect now.']])
+fill('g-screens',[['01-turn','Arrow','Your next turn. Always the first screen.'],['28-road','Road ahead','Use it in place of the arrow if you like to see the bends.'],['15-map','Map','Your whole way. The double ring is you.'],['08-trip','Trip','The next turns and when you arrive.'],['50-speed','Speed','How fast you go.'],['52-compass','Compass','Points straight to your place.']])
+fill('g-alerts',[['12-call-in','Incoming call','Someone is calling you.'],['12-call-out','Outgoing call','Your phone is calling someone.'],['11-slow','Slow traffic','Heavy traffic on your way.'],['18-battery','Phone battery','Your phone is at 15% or less.'],['09-service','Service road','Leave the main road, take the small road beside it.',1],['10-flyover','Flyover','Go up on the bridge, not under it.',1]])
+fill('g-signs',[['40-sign','Elephants','Animals may be on the road.'],['41-sign','No two-wheelers','Two-wheelers are not allowed.'],['42-sign','No night ride','Be off this road before dark.'],['43-sign','Landslide','Rocks may fall or lie on the road.'],['44-sign','Broken road','Bad surface. Go slowly.'],['45-sign','Hidden bends','You cannot see around the bends.'],['46-sign','Long climb','A long way up.'],['47-sign','Tea','A place for a break.'],['48-sign','Fuel','Fill up here.'],['49-sign','View','A nice place to stop.']])
+fill('g-help',[['03-now','Now','Turn here.'],['22-new-route','New route','You missed a turn. Ride on, a new way is coming.'],['13-lost','Phone lost','Nudge cannot hear your phone. Check that Bluetooth is on and the phone is with you.'],['64-hot','Hot','Nudge is too warm. Move it into the shade.'],['20-waiting','Waiting for phone','Open the Nudge app.'],['24-arrived','Arrived','You are there.'],['23-no-gps','No GPS','The phone cannot find where you are. Go under open sky.',1]])
+$('rows').innerHTML=[['Dial','Add, remove or drag the screens. Choose if a press changes the light or the screen.'],['Lock screen','Your name, phone number and emoji. They stay on the screen when Nudge is off.'],['Light','Auto turns it on low when it is dark. Or choose Off, Low or High.'],['Alerts','Switch each kind on or off.'],['Name','Under Manage device. Useful when friends have a Nudge too.'],['Disconnect','Nudge stops until you press Reconnect, start a ride or open the app again.'],['Reset Nudge','Erases everything. Do this before you give it to someone.'],['New or lost phone','Hold the dial for 10 seconds and pair the new phone. The old one can no longer connect.'],['New Nudge','Under Manage device, press Pair another Nudge. It shows when the old one is not connected.']].map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('')
+let ring='',rim='';for(let i=0;i<12;i++){const a=i*Math.PI/6;ring+=`<circle cx="${(25+10.4*Math.sin(a)).toFixed(2)}" cy="${(80.4-10.4*Math.cos(a)).toFixed(2)}" r=".5"/>`;rim+=`<circle cx="${(25+10.4*Math.sin(a)).toFixed(2)}" cy="${(80.4-10.4*Math.cos(a)).toFixed(2)}" r=".95"/>`}$('ring').innerHTML=ring;$('rim').innerHTML=rim
+let p='';for(let j=0;j<=360;j++){const a=j/180*Math.PI,u=(j%60-30)/180*Math.PI,k=4.41-(9*Math.sin(u))**2,r=k>0?Math.min(7.5,9*Math.cos(u)-Math.sqrt(k)):7.5;p+=(j?'L':'M')+(25+Math.cos(a)*r).toFixed(2)+' '+(80.4+Math.sin(a)*r).toFixed(2)}$('edge').setAttribute('d',p+'Z')
+const ways=[['Turn','Next screen','15-map',0,0,'the map'],['Short press','Light: low, high, off','54-light-low',-60,0,'light low'],['Hold 1.5 seconds','Turns Nudge off. A short press turns it on','lock',-60,12,'your lock screen'],['Hold 10 seconds','Pairs a phone. All lights blink','59-pairing',-60,13,'Pairing, Nudge 27']]
+const pick=i=>{const [,,f,turn,on,say]=ways[i];$('now').src=`screens/${f}.png`;$('now').alt='Nudge shows: '+say;$('knob').style.transform=`rotate(${turn}deg)`;$('ring').classList.toggle('blink',on===13);[...$('ring').children].forEach((c,k)=>c.classList.toggle('on',k<on));[...$('how').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
+$('how').innerHTML=ways.map(([a,b])=>`<button type="button"><b>${a}</b><span>${b}</span></button>`).join('')
+;[...$('how').children].forEach((b,i)=>b.onclick=()=>pick(i));pick(0)
+}</script><script>{
+const root=document.documentElement,b=document.getElementById('mode'),show=()=>{const d=root.dataset.theme==='dark';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label');document.querySelector('meta[name=theme-color]').content=d?'#0b0c0c':'#ffffff'}
+b.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('nudge-theme',root.dataset.theme)}catch(e){}show()}
+show()
+}</script>
+<script>{
+const L=[['01-pair','How do I pair it?','Hold the dial for 10 seconds, choose your Nudge in the app and type the 6 numbers.'],['02-start-a-ride','How do I start a ride?','Share a place from Google Maps and press Start.'],['03-the-dial','What does the dial do?','Turn it to change the screen. The arrow is always first.'],['04-light','How does the light work?','It comes on in the dark. Press the dial to change it.'],['05-choose-your-screens','Can I choose my screens?','Yes. Add, remove and move them in the app.'],['06-the-screens','What can it show me?','Arrow, map, trip, speed and compass.'],['07-road-signs','Does it show road signs?','Yes, about 1 km before, on roads we have checked.'],['08-calls-and-warnings','What about phone calls?','It shows calls, slow traffic and a low phone battery.'],['09-on-the-way','What if I miss a turn?','A new way comes by itself.'],['10-off-and-on','How do I turn it off?','Hold the dial. Your name can stay on the screen.'],['11-your-nudge','Can I give it a name?','Yes, up to 12 letters. You can also reset it here.'],['12-more-to-come','What is coming later?','Group rides, service roads, flyovers and a No GPS warning.']]
+const LONG=[15,14,8,15,21,17,16,15,13,20,19,15],ICON=['<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>','<path d="M6 21v-8a4 4 0 0 1 4-4h10M15 4l5 5-5 5"/>','<circle cx="12" cy="14" r="7"/><path d="M12 7v4M5 5.5a10.5 10.5 0 0 1 14 0M19 2v3.5h-3.5"/>','<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>','<path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/>','<rect x="3" y="7" width="11" height="14" rx="2.5"/><path d="M7.500 3H17a4 4 0 0 1 4 4v10"/>','<path d="M12 3.500 22 20.500H2zM12 10v4.500M12 17.500v.01"/>','<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 21h4M12 5V3"/>','<circle cx="5.500" cy="18.500" r="2.500"/><circle cx="18.500" cy="5.500" r="2.500"/><path d="M8 18.500h7a3.500 3.500 0 0 0 0-7H9a3 3 0 0 1 0-6h7"/>','<path d="M12 2.500v9M6.700 6.500a8 8 0 1 0 10.600 0"/>','<path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.500a2.100 2.100 0 0 1 0 3L8.500 19zM14.500 6l3.500 3.500"/>','<circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l3.500 2.500"/>']
+const sec=document.getElementById('watch'),PLAY='<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>'
+let p='';for(let j=0;j<=360;j+=2){const a=j/180*Math.PI,u=(j%60-30)/180*Math.PI,k=4.41-(9*Math.sin(u))**2,r=k>0?Math.min(7.5,9*Math.cos(u)-Math.sqrt(k)):7.5;p+=(j?'L':'M')+(Math.cos(a)*r).toFixed(2)+' '+(Math.sin(a)*r).toFixed(2)}
+sec.querySelector('p').textContent='Pick a question. Each clip is 8 to 21 seconds.'
+const box=document.createElement('div');box.className='cl';box.innerHTML=`<ul class="cl-q" role="list">${L.map((x,i)=>`<li><button type="button"><span>${x[1]}</span><small>${LONG[i]} s</small></button></li>`).join('')}</ul>
+<div class="cl-d">${L.map((x,i)=>{const a=i*Math.PI/6;return`<button type="button" class="l" tabindex="-1" aria-hidden="true" title="${x[1]}" style="left:${50+39.5*Math.sin(a)}%;top:${50-39.5*Math.cos(a)}%"><svg viewBox="0 0 24 24">${ICON[i]}</svg></button>`}).join('')}<button type="button" class="cl-k" aria-label="Dial. Use the arrow keys to change the clip"><svg viewBox="-7.6 -7.6 15.2 15.2" aria-hidden="true"><defs><linearGradient id="ck1" x2="0" y2="1"><stop stop-color="#dfe1e2"/><stop offset="1" stop-color="#a4a8ab"/></linearGradient><linearGradient id="ck2" x2="0" y2="1"><stop stop-color="#74797c"/><stop offset="1" stop-color="#eceeef"/></linearGradient></defs><path d="${p}Z" fill="url(#ck1)"/><circle cy="-1.9" r="3.7" fill="url(#ck2)"/><rect x="-.4" y="-6.9" width=".8" height="1.5" rx=".3" fill="#d0202c"/></svg></button></div>
+<div class="cl-n" aria-live="polite"><b></b><p></p></div>
+<div class="cl-p"><div class="cl-v"><video playsinline muted preload="none" disablepictureinpicture></video><button type="button" class="cl-b" aria-label="Play"><span>${PLAY}</span></button><div class="cl-e" hidden><button type="button"></button><button type="button">Watch again</button></div></div><div class="cl-t"><input type="range" min="0" max="1000" value="0" aria-label="Place in the clip"><button type="button">Sound on</button></div></div>`
+sec.append(box)
+const $=q=>box.querySelector(q),v=$('video'),lights=[...box.querySelectorAll('.l')],rows=[...box.querySelectorAll('.cl-q button')],knob=$('.cl-k'),face=knob.firstChild,view=$('.cl-v'),end=$('.cl-e'),[next,again]=end.children,bar=$('input'),ear=$('.cl-t button'),big=$('.cl-b')
+let at=0,deg=0
+const near=d=>((Math.round(d/30)%12)+12)%12
+const mark=i=>{lights.forEach((b,k)=>b.classList.toggle('on',k===i))}
+const time=()=>{const f=v.duration?v.currentTime/v.duration:0;bar.value=f*1000;lights[at].style.setProperty('--f',f)}
+const run=()=>{end.hidden=true;v.play().catch(()=>{})}
+const pick=(i,go=true)=>{let d=i*30-(((deg%360)+360)%360);if(d>180)d-=360;if(d<-180)d+=360;deg+=d;face.style.transform=`rotate(${deg}deg)`
+ lights[at].style.setProperty('--f',0);at=i;mark(i);rows.forEach((b,k)=>b.setAttribute('aria-current',k===i));$('.cl-n b').textContent=L[i][1];$('.cl-n p').textContent=L[i][2]
+ v.pause();end.hidden=true;v.poster=`videos/pre-${String(i+1).padStart(2,'0')}.webp`;v.src=`videos/${L[i][0]}.mp4`;bar.value=0
+ if(go){run();const r=view.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight)view.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+lights.forEach((b,i)=>b.onclick=()=>pick(i));rows.forEach((b,i)=>b.onclick=()=>pick(i))
+const flip=()=>v.paused?run():v.pause()
+big.onclick=flip;again.onclick=()=>{v.currentTime=0;run()};next.onclick=()=>pick((at+1)%12)
+v.onplay=()=>{view.classList.add('run');big.setAttribute('aria-label','Pause')};v.onpause=()=>{view.classList.remove('run');big.setAttribute('aria-label','Play')}
+v.onended=()=>{next.textContent='Next: '+L[(at+1)%12][1];end.hidden=false};v.ontimeupdate=time
+bar.oninput=()=>{end.hidden=true;const to=()=>{v.currentTime=Math.min(bar.value/1000,.995)*v.duration};if(v.readyState)to();else{v.addEventListener('loadedmetadata',to,{once:true});v.preload='auto'}}
+ear.onclick=()=>{v.muted=!v.muted;ear.textContent=v.muted?'Sound on':'Sound off'}
+// turn the dial with a finger or the mouse
+let drag=null
+const ang=e=>{const r=knob.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI}
+knob.onpointerdown=e=>{if(e.button)return;knob.setPointerCapture(e.pointerId);drag={a:ang(e),d:deg,m:0}}
+knob.onpointermove=e=>{if(!drag)return;let s=ang(e)-drag.a;if(s>180)s-=360;if(s<-180)s+=360;drag.a+=s;drag.d+=s;drag.m+=Math.abs(s);if(drag.m>6){knob.classList.add('drag');face.style.transform=`rotate(${drag.d}deg)`;mark(near(drag.d))}}
+const drop=e=>{if(!drag)return;const g=drag;drag=null;knob.classList.remove('drag');if(g.m<=6){if(e.type==='pointerup')flip();return}deg=g.d;const i=near(deg);if(i===at&&!v.paused){pickBack(i)}else pick(i,e.type==='pointerup')}
+const pickBack=i=>{deg=Math.round(deg/30)*30;face.style.transform=`rotate(${deg}deg)`;mark(i)}
+knob.onpointerup=drop;knob.onpointercancel=drop
+knob.onkeydown=e=>{const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(s){e.preventDefault();pick((at+s+12)%12)}else if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}}
+document.addEventListener('visibilitychange',()=>document.hidden&&v.pause())
+new IntersectionObserver(x=>{if(!x[0].isIntersecting)v.pause()}).observe(view)
+pick(0,false)
+}</script>
+</body></html>

@@ -45,7 +45,7 @@
   }
   /* Pinned on the home page, in this order. Use the address of any project, paper or blog. Pinned work is left out of Glimpses. */
   var PINS=['#/project/four-wing-flapping-robot','#/project/drive-by-wire-buggy'];
-  var REL=[{k:'2026-12-25',d:'25 Dec 2026',t:'Open source e-reader',kind:'Log',h:'#/project/open-source-e-reader'},{k:'2026-12-25',d:'25 Dec 2026',t:'aBaja SAE India, the autonomous buggy',kind:'Log',h:'#/project/drive-by-wire-buggy'},{k:'2026-12-23',d:'23 Dec 2026',t:'Handheld desk vacuum cleaner',kind:'Log',h:'#/project/handheld-desk-vacuum'},{k:"2026-11-21",d:"21 Nov 2026",t:"Four wing flapping robot",kind:"Log",h:"#/project/four-wing-flapping-robot"}];
+  var REL=[{k:'2027-01-01',d:'1 Jan 2027',t:'Nudge, a pocket bike navigator',kind:'Log',h:'#/project/nudge'},{k:'2026-12-25',d:'25 Dec 2026',t:'Open source e-reader',kind:'Log',h:'#/project/open-source-e-reader'},{k:'2026-12-25',d:'25 Dec 2026',t:'aBaja SAE India, the autonomous buggy',kind:'Log',h:'#/project/drive-by-wire-buggy'},{k:'2026-12-23',d:'23 Dec 2026',t:'Handheld desk vacuum cleaner',kind:'Log',h:'#/project/handheld-desk-vacuum'},{k:"2026-11-21",d:"21 Nov 2026",t:"Four wing flapping robot",kind:"Log",h:"#/project/four-wing-flapping-robot"}];
   REL.push({k:'2026-10-19',d:'19 Oct 2026',t:'Sheet metal PC case',kind:'Log',h:'#/project/sheet-metal-pc-case'});
   /* home: the pinned work, as small cards */
   (function(){
@@ -295,4 +295,15 @@
     setTimeout(setup,0);
   })();
   route();
+})();
+
+/* Nudge film: the poster shows first, the film loads and plays with sound when asked, and stops when the page is left. */
+(function(){
+  var b=document.querySelector('.nd-play');if(!b)return;
+  var v=b.parentNode.querySelector('video');
+  b.hidden=false;
+  b.addEventListener('click',function(){b.hidden=true;v.muted=false;v.focus({preventScroll:true});var p=v.play();if(p&&p.catch)p.catch(function(){b.hidden=false})});
+  v.addEventListener('play',function(){b.hidden=true});
+  v.addEventListener('ended',function(){if(document.fullscreenElement===v&&document.exitFullscreen)document.exitFullscreen();v.load();b.hidden=false});
+  window.addEventListener('hashchange',function(){if(!v.closest('.art.open.full')&&!v.paused)v.pause()});
 })();
