@@ -10,6 +10,7 @@ This repository is the source of my engineering notebook: project write ups, res
 
 | Project | What it is |
 | --- | --- |
+| [Nudge, a pocket bike navigator](https://varghese-alen.github.io/#/project/nudge) | A small screen for the handlebar that shows the next turn while the phone stays in the pocket, with its own circuit board, software and [user manual](https://varghese-alen.github.io/nudge/). |
 | [Open source e-reader](https://varghese-alen.github.io/#/project/open-source-e-reader) | A printable 7.8 inch e-paper reader with real keys, a scroll dial, a custom board and its own software. |
 | [aBaja SAE India, the autonomous buggy](https://varghese-alen.github.io/#/project/drive-by-wire-buggy) | An electric off road buggy that can drive itself with a driver ready to take over, checked in simulation, with STEP, STL and DXF files. |
 | [Handheld desk vacuum cleaner](https://varghese-alen.github.io/#/project/handheld-desk-vacuum) | A small cordless vacuum designed around its airflow and checked in simulation, with STEP and STL files. |

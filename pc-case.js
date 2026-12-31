@@ -69,7 +69,7 @@
   /* Light and dark versions of the animation follow the site theme, keeping the position and play state. */
   videoTheme=function(theme){
     var src=video.getAttribute('data-pcc-'+theme),poster=video.getAttribute('data-pcc-'+theme+'-poster'),source=video.querySelector('source');
-    if(poster&&video.getAttribute('poster')!==poster)video.setAttribute('poster',poster);
+    var at=video.hasAttribute('data-poster')?'data-poster':'poster';if(poster&&video.getAttribute(at)!==poster)video.setAttribute(at,poster);
     if(!src||!source||source.getAttribute('src')===src)return;
     var wasPlaying=!video.paused&&!video.ended,wasAuto=autoActive,started=video.readyState>0||wasPlaying,time=video.currentTime||0;
     var version=(video._pccTheme||0)+1;video._pccTheme=version;

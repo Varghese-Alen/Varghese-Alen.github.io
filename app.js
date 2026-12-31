@@ -235,7 +235,7 @@
       if(i===now)return;now=i;
       var f=Math.max(0,i-1); /* the first words share the first picture */
       secs.forEach(function(s,j){s.classList.toggle('on',j===i)});
-      figs.forEach(function(g,j){g.classList.toggle('on',j===f);if(j===f||j===f+1){var im=g.querySelector('img');if(im)im.loading='eager'}});
+      figs.forEach(function(g,j){g.classList.toggle('on',j===f);if(j===f||j===f+1){var im=g.querySelector('img');if(im)im.loading='eager';var vd=g.querySelector('video[data-poster]');if(vd){vd.poster=vd.getAttribute('data-poster');vd.removeAttribute('data-poster')}}});
     }
     function queue(){if(!tick)tick=requestAnimationFrame(follow)}
     function draw(){
@@ -306,4 +306,12 @@
   v.addEventListener('play',function(){b.hidden=true});
   v.addEventListener('ended',function(){if(document.fullscreenElement===v&&document.exitFullscreen)document.exitFullscreen();v.load();b.hidden=false});
   window.addEventListener('hashchange',function(){if(!v.closest('.art.open.full')&&!v.paused)v.pause()});
+})();
+
+/* Video pictures wait until their video is shown. Before this, the home page fetched the pictures of every project. */
+(function(){
+  var show=function(v){var p=v.getAttribute('data-poster');v.removeAttribute('data-poster');if(p)v.poster=p},all=document.querySelectorAll('video[data-poster]');
+  if(!window.IntersectionObserver){all.forEach(show);return}
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);show(e.target)}})},{rootMargin:'800px 0px'});
+  all.forEach(function(v){o.observe(v)});
 })();

@@ -20,7 +20,7 @@
     document.querySelectorAll('[data-fw-light-href]').forEach(function(a){a.setAttribute('href',a.getAttribute('data-fw-'+theme+'-href'))});
     document.querySelectorAll('video[data-fw-light]').forEach(function(v){
       var src=v.getAttribute('data-fw-'+theme),source=v.querySelector('source');
-      v.poster=v.getAttribute('data-fw-'+theme+'-poster');
+      v.setAttribute(v.hasAttribute('data-poster')?'data-poster':'poster',v.getAttribute('data-fw-'+theme+'-poster'));
       if(source.getAttribute('src')===src)return;
       var playing=!v.paused&&!v.ended,started=playing||v.readyState>0,time=v.currentTime||0,version=(v._themeVersion||0)+1;v._themeVersion=version;
       v._fwSwap=true;v.pause();v._fwSwap=false;source.setAttribute('src',src);

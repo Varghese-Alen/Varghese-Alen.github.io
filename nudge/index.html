@@ -4,6 +4,14 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta name="theme-color" content="#0b0c0c">
 <meta property="og:title" content="Nudge">
+<link rel="canonical" href="https://varghese-alen.github.io/nudge/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://varghese-alen.github.io/nudge/">
+<meta property="og:image" content="https://varghese-alen.github.io/nudge/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nudge shows your next turn: the app on a phone, beside the device with a right turn in 240 metres">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="A small screen that shows the next turn. How to use it.">
 <script>try{if(localStorage.getItem("nudge-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}try{if(sessionStorage.nudge)document.documentElement.classList.add("seen");sessionStorage.nudge=1}catch(e){}</script>
 <meta name="description" content="How to use Nudge: the dial, pairing, starting a ride, and what every screen, alert and sign means.">
@@ -147,7 +155,7 @@ header p,#how span{color:var(--mute)}
 <section id="signs"><h2>Road signs</h2><p>Small on the map, big about 1 km before. Only on roads we have checked, so no sign does not mean a safe road.</p><ul class="grid" id="g-signs"></ul></section>
 <section id="help"><h2>What does this mean?</h2><ul class="grid" id="g-help"></ul></section>
 <section id="settings"><h2>Settings in the app</h2><div class="rows" id="rows"></div></section>
-<footer><p>Nudge is still being built and tested. Road signs and your own eyes come first. Set the ride before you go, not while riding. When you park, take Nudge with you.</p><p>Directions: Google Maps. Some road signs: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p><p>Designed by <a href="https://varghese-alen.github.io/">Alen Mammen Varghese</a>.</p></footer>
+<footer><p>Nudge is still in development. Road signs and your own eyes come first. Set the ride before you go, not while riding. When you park, take Nudge with you.</p><p>Directions: Google Maps. Some road signs: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p><p>Designed by <a href="https://varghese-alen.github.io/">Alen Mammen Varghese</a>.</p></footer>
 <script>{
 const $=i=>document.getElementById(i),pic=(f,t)=>`<span class="shot"><img src="screens/${f}.png" width="240" height="400" loading="lazy" alt="Nudge shows: ${t}"></span>`
 const fill=(id,list)=>$(id).innerHTML=list.map(([f,t,p,later])=>`<li${later?' class="later"':''}>${pic(f,t)}<h3>${t}</h3><p>${p}</p></li>`).join('')
