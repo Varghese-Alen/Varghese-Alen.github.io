@@ -6,6 +6,7 @@
      handset shows the height.
    - Resin printer: the platform dips into the tank, lifts a rover suspension
      arm out layer by layer, and the screen counts down.
+   - Open notebook: one loose page lifts slowly in the breeze and settles back.
    - Right monitor, multibody pane: the rocker-bogie drives over a rock.
    - Respects prefers-reduced-motion (a still frame is drawn instead) and
      pauses while the scene is off screen or the tab is hidden.
@@ -58,6 +59,22 @@
     q.s1.style.opacity=done?0:1;q.s2.style.opacity=done?1:0;setT(q.state,done?'DONE':'PRINTING');
   }
 
+  /* ---------- open notebook: one loose page lifts slowly in the breeze, leans over and settles back ---------- */
+  var pg=$('nb-page'),pk=pg?pg.children:[],PCY=26000,pLast='';
+  function pageAng(ph){ // degrees from lying on the left page
+    return ph<6000?3+3*Math.pow(Math.sin(ph/6000*Math.PI*2),2):ph<15000?3+109*smooth((ph-6000)/9000):ph<16000?112:112-109*smooth((ph-16000)/10000)}
+  function pageDraw(ph){
+    if(!pk.length)return;
+    var a=pageAng(ph),v=(pageAng(Math.min(ph+60,PCY-1))-pageAng(Math.max(ph-60,0)))/120*1000,key=f(a)+'/'+f(v);if(key===pLast)return;pLast=key;
+    var N=14,W=32.5,x=0,z=0,P=[[0,0]],rad=Math.PI/180,i,u,b,rx,k=Math.sin(Math.min(a,90)*rad);
+    for(i=1;i<=N;i++){u=(i-.5)/N;b=(a-v*1.1*u-26*Math.cos(a*rad)*k*u+5*k*Math.sin(u*5-ph/1200))*rad;x-=Math.cos(b)*W/N;z+=Math.sin(b)*W/N;
+      rx=Math.abs(x);P.push([x,Math.max(z,(rx<11?2.1*Math.sin(rx/11*Math.PI/2):2.1-1.5*Math.pow(Math.min(rx,W)/21.5-11/21.5,1.5))+.15)])}
+    function line(d,s){return P.slice(s).map(function(p){return f(352.8+p[0]*(1-.1*d))+','+f(273.6-9.6*d-p[1])})}
+    var o='M'+line(0,0).concat(line(1,0).reverse()).join('L')+'Z';
+    pk[0].setAttribute('d',o);pk[1].setAttribute('d',o);pk[3].setAttribute('d',o);
+    pk[2].setAttribute('d',[.18,.36,.54,.72,.88].map(function(d){return'M'+line(d,2).slice(0,-1).join('L')}).join(''));
+  }
+
   /* ---------- multibody pane: rocker-bogie over a rock ---------- */
   var mw=[$('mbd-w0'),$('mbd-w1'),$('mbd-w2')],mb=$('mbd-body'),mb2=$('mbd-body2'),mrk=$('mbd-rk'),mbg=$('mbd-bg'),mp=$('mbd-p'),mbp=$('mbd-b'),mdot=$('mbd-dot');
   // Spirit and Opportunity carry the front wheel on the rocker and the other two on the bogie; the rock is one wheel high
@@ -87,11 +104,11 @@
   /* ---------- loop ---------- */
   var rm=window.matchMedia?matchMedia('(prefers-reduced-motion:reduce)'):{matches:false};
   var raf=0,vis=true,start=0;
-  function still(){deskDraw(svg.__rigP||0);printerDraw(5200,CYCLE*.55);mbdDraw(32);mbdDot(32)}
+  function still(){deskDraw(svg.__rigP||0);printerDraw(5200,CYCLE*.55);pageDraw(9500);mbdDraw(32);mbdDot(32)}
   function frame(now){
     raf=0;if(!vis||document.hidden||rm.matches)return;
     if(!start)start=now;var t=now-start;
-    printerDraw(t,(t+CYCLE*.1)%CYCLE);
+    printerDraw(t,(t+CYCLE*.1)%CYCLE);pageDraw(t%PCY);
     var xr=-28+((t/9500)%1)*100;mbdDraw(xr);mbdDot(xr);
     raf=requestAnimationFrame(frame);
   }
