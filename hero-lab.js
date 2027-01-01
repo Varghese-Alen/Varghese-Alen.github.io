@@ -4,8 +4,8 @@
      telescoping legs in step with the monitor arms: it comes down with them
      on load and rises to standing as you scroll and they fold away. The
      handset shows the height.
-   - Ring printer: two laser heads print the rover layer by layer inside its
-     hologram, while an arm scans the part. The display on the ring shows progress.
+   - Resin printer: the platform dips into the tank, lifts a rover suspension
+     arm out layer by layer, and the screen counts down.
    - Right monitor, multibody pane: the rocker-bogie drives over a rock.
    - Respects prefers-reduced-motion (a still frame is drawn instead) and
      pauses while the scene is off screen or the tab is hidden.
@@ -41,67 +41,39 @@
   }
   svg.addEventListener('rigprogress',function(e){deskFollow(e.detail)});
 
-  /* ---------- ring printer ---------- */
-  var PR={cx:708,cy:170,R:74,r:66,py:252,rx:670.5,rs:.88,H:70};
-  var crect=$('pr-cliprect'),layer=$('pr-layer'),solid=$('pr-solid'),spot=$('pr-spot');
-  var heads=[$('pr-e1'),$('pr-e2')],beams=[$('pr-b1'),$('pr-b2')],glows=[$('pr-bg1'),$('pr-bg2')];
-  var pct=$('pr-pct'),pct2=$('pr-pct2'),lay=$('pr-lay'),bar=$('pr-bar'),bar2=$('pr-bar2');
-  var l1=$('pr-l1'),l2=$('pr-l2'),j1=$('pr-j1'),j2=$('pr-j2'),tool=$('pr-tool'),fan=$('pr-fan');
-  var PRINT=17000,HOLD=3200,FADE=900,CYCLE=PRINT+HOLD+FADE;
-  function show(e,v){if(e)e.style.opacity=v}
-  function printerDraw(t,phase){
-    // phase in ms within the cycle
-    var p=cl(phase/PRINT,0,1),printing=phase<PRINT,fade=phase>PRINT+HOLD?cl((phase-PRINT-HOLD)/FADE,0,1):0;
-    var ly=PR.py-p*PR.H;
-    if(crect){crect.setAttribute('y',f(ly));crect.setAttribute('height',f(PR.py+6-ly))}
-    var lk=p*PR.H/PR.rs<50?1:.16,lc=lk<1?PR.rx+PR.rs*64:PR.cx;
-    if(layer)layer.setAttribute('transform','translate('+f(lc)+' '+f(ly)+') scale('+lk+' 1) translate('+(-PR.cx)+' 0)');
-    show(solid,f(1-fade));show(layer,printing?1:0);show(spot,printing?1:0);
-    // where the melt pool is: across the chassis, then on the mast
-    var lh=p*PR.H/PR.rs,sx,sy=ly;
-    if(lh<50){sx=PR.cx-1+47*Math.sin(t/260)*Math.sin(t/1900+1)}
-    else{sx=PR.rx+PR.rs*64+3.2*Math.sin(t/180)}
-    if(spot)spot.setAttribute('transform','translate('+f(sx)+' '+f(sy)+')');
-    var rad=(PR.R+PR.r)/2;
-    [-148,-32].forEach(function(base,i){
-      var a=base+11*Math.sin(t/2300+i*2.1),ar=a*Math.PI/180;
-      if(heads[i])heads[i].setAttribute('transform','translate('+PR.cx+' '+PR.cy+') rotate('+f(a)+') translate('+rad+' 0)');
-      var tx=PR.cx+Math.cos(ar)*(rad-11),ty=PR.cy+Math.sin(ar)*(rad-11),d='M'+f(tx)+','+f(ty)+' L'+f(sx)+','+f(sy);
-      if(beams[i]){beams[i].setAttribute('d',d);show(beams[i],printing?1:0)}
-      if(glows[i]){glows[i].setAttribute('d',d);show(glows[i],printing?.9+.1*Math.sin(t/70+i):0)}
-    });
-    var pc=Math.round(p*100);
-    setT(pct,printing?pc+'%':'DONE');setT(pct2,pc+'%');
-    setT(lay,printing?'LAYER '+Math.round(p*640)+'/640':'SCAN + TEST');
-    if(bar)bar.setAttribute('d','M704,83.4 H'+f(704+36*p));
-    if(bar2)bar2.setAttribute('d','M656,273.6 H'+f(656+12*p));
-    // inspection arm: shoulder S, elbow E, wrist W; scanner aims at the part
-    var Sx=778,Sy=246,L1=40,L2=30,Wx=752+9*Math.sin(t/2600),Wy=197+6*Math.sin(t/1700+.8);
-    var dx=Wx-Sx,dy=Wy-Sy,d0=Math.hypot(dx,dy),dd=cl(d0,Math.abs(L1-L2)+.5,L1+L2-.5);
-    var ux=dx/d0,uy=dy/d0,aa=(L1*L1-L2*L2+dd*dd)/(2*dd),hh=Math.sqrt(Math.max(L1*L1-aa*aa,0));
-    var px=Sx+ux*aa,py=Sy+uy*aa,Ex=px-uy*hh,Ey=py+ux*hh;
-    if(Ex<px+uy*hh){Ex=px+uy*hh;Ey=py-ux*hh}
-    Wx=Sx+ux*dd;Wy=Sy+uy*dd;
-    if(l1)l1.setAttribute('d',cap(Sx,Sy,Ex,Ey,7));if(l2)l2.setAttribute('d',cap(Ex,Ey,Wx,Wy,5.5));
-    setC(j1,Ex,Ey);setC(j2,Wx,Wy);
-    var Tx=PR.cx+4+22*Math.sin(t/1300),Ty=226+4*Math.sin(t/900),ang=Math.atan2(Ty-Wy,Tx-Wx);
-    if(tool)tool.setAttribute('transform','translate('+f(Wx)+' '+f(Wy)+') rotate('+f(ang*180/Math.PI)+')');
-    var ox=Wx+Math.cos(ang)*8,oy=Wy+Math.sin(ang)*8,nx=-Math.sin(ang)*9,ny=Math.cos(ang)*9;
-    if(fan)fan.setAttribute('d','M'+f(ox)+','+f(oy)+' L'+f(Tx+nx)+','+f(Ty+ny)+' L'+f(Tx-nx)+','+f(Ty-ny)+'Z');
+  /* ---------- resin printer ---------- */
+  var q={},CYCLE=15300;[].forEach.call(svg.querySelectorAll('.holo-pr [data-p]'),function(e){q[e.getAttribute('data-p')]=e});
+  function T(e,x,y){e.setAttribute('transform','translate('+f(x)+' '+f(y)+')')}
+  function smooth(v){v=cl(v,0,1);return v*v*(3-2*v)}
+  function printerDraw(t,ph){
+    if(!q.plate)return;
+    var TOP=118,LOW=206,T0=3750,T1=9350,Z;
+    if(ph<1150)Z=TOP;else if(ph<3050)Z=TOP+(LOW-TOP)*smooth((ph-1150)/1900);else if(ph<T0)Z=LOW;
+    else if(ph<T1)Z=LOW-49*(ph-T0)/(T1-T0)-1.1*Math.pow(Math.max(0,Math.sin((ph-T0)/150)),4);else Z=LOW-49+(TOP-LOW+49)*smooth((ph-T1)/2200);
+    var on=ph>=T0&&ph<T1,p=cl((ph-T0)/(T1-T0),0,1),fade=ph>14600?Math.min(1,(ph-14600)/700):0,done=ph>10100&&!fade,left=Math.round(113*(1-(fade?0:p))),mc=((ph-T0)%1120)/760;
+    T(q.plate,0,Z);T(q.part,0,Z);q.part.style.opacity=ph<T0?0:1-fade;
+    q.glow.style.opacity=on?.25+.3*Math.abs(Math.sin(t/240)):.05;q.tl.style.opacity=on?.35+.6*Math.abs(Math.sin(t/240)):0;
+    T(q.mix,on&&mc<1?-88*(.5-.5*Math.cos(mc*2*Math.PI)):0,0);
+    setT(q.time,(left>59?Math.floor(left/60)+'h ':'')+left%60+'min');q.bar.setAttribute('d','M719,258 h'+f(fade?0:58*p));setT(q.lay,'LAYER '+Math.round(fade?0:640*p)+'/640');
+    q.s1.style.opacity=done?0:1;q.s2.style.opacity=done?1:0;setT(q.state,done?'DONE':'PRINTING');
   }
 
   /* ---------- multibody pane: rocker-bogie over a rock ---------- */
   var mw=[$('mbd-w0'),$('mbd-w1'),$('mbd-w2')],mb=$('mbd-body'),mb2=$('mbd-body2'),mrk=$('mbd-rk'),mbg=$('mbd-bg'),mp=$('mbd-p'),mbp=$('mbd-b'),mdot=$('mbd-dot');
-  function terrain(x){return 104.5-6.8*Math.exp(-Math.pow((x-44)/4,2))-2.6*Math.exp(-Math.pow((x-70)/7,2))+.9*Math.sin(x*.45)*.6}
-  var A0=Math.atan2(-4.2,16.5);
+  // Spirit and Opportunity carry the front wheel on the rocker and the other two on the bogie; the rock is one wheel high
+  var mdk=$('mbd-deck'),mms=$('mbd-mast');
+  function terrain(x){return 104.5-6.4*Math.exp(-Math.pow((x-44)/4,2))-2.6*Math.exp(-Math.pow((x-70)/7,2))+.9*Math.sin(x*.45)*.6}
+  var A0=Math.atan2(3.6,18);
   function mbdDraw(xr){
-    var r=3.6,W=[xr,xr+11,xr+22].map(function(x){return[x,terrain(x)-r]});
-    var B=[(W[1][0]+W[2][0])/2,(W[1][1]+W[2][1])/2-4.2],R=W[0],ang=Math.atan2(B[1]-R[1],B[0]-R[0]);
-    var px=R[0]+(B[0]-R[0])*.46,py=R[1]+(B[1]-R[1])*.46,P=[px+Math.sin(ang)*4.6,py-Math.cos(ang)*4.6];
-    var ba=ang-A0,c=Math.cos(ba),s=Math.sin(ba),pts=[[-9,-1.2],[8,-1.2],[11,-3.4],[11,-5.6],[-9,-5.6]].map(function(q){return f(P[0]+q[0]*c-q[1]*s)+','+f(P[1]+q[0]*s+q[1]*c)});
-    var bd='M'+pts.join(' L')+'Z';if(mb)mb.setAttribute('d',bd);if(mb2)mb2.setAttribute('d',bd);
-    if(mrk)mrk.setAttribute('d','M'+f(R[0])+','+f(R[1])+' L'+f(P[0])+','+f(P[1])+' L'+f(B[0])+','+f(B[1]));
-    if(mbg)mbg.setAttribute('d','M'+f(W[1][0])+','+f(W[1][1])+' L'+f(B[0])+','+f(B[1])+' L'+f(W[2][0])+','+f(W[2][1]));
+    var r=3.2,W=[xr,xr+12,xr+24].map(function(x){return[x,terrain(x)-r]});
+    var B=[(W[0][0]+W[1][0])/2,(W[0][1]+W[1][1])/2-3.6],R=W[2],ang=Math.atan2(R[1]-B[1],R[0]-B[0]);
+    var px=(B[0]+R[0])/2,py=(B[1]+R[1])/2,P=[px+Math.sin(ang)*4.4,py-Math.cos(ang)*4.4];
+    var ba=ang-A0,c=Math.cos(ba),s=Math.sin(ba),at=function(q){return f(P[0]+q[0]*c-q[1]*s)+','+f(P[1]+q[0]*s+q[1]*c)};
+    var bd='M'+[[-7,1.6],[5,1.6],[8,-1],[8,-3.4],[-9,-3.4],[-9,-.6]].map(at).join(' L')+'Z';if(mb)mb.setAttribute('d',bd);if(mb2)mb2.setAttribute('d',bd);
+    if(mdk)mdk.setAttribute('d','M'+at([-15,-3.9])+' L'+at([12,-3.9]));
+    if(mms)mms.setAttribute('d','M'+at([7,-4])+' L'+at([7,-12.6])+' M'+at([4.2,-12.6])+' L'+at([10,-12.6]));
+    if(mrk)mrk.setAttribute('d','M'+f(B[0])+','+f(B[1])+' L'+f(P[0])+','+f(P[1])+' L'+f(R[0])+','+f(R[1]));
+    if(mbg)mbg.setAttribute('d','M'+f(W[0][0])+','+f(W[0][1])+' L'+f(B[0])+','+f(B[1])+' L'+f(W[1][0])+','+f(W[1][1]));
     W.forEach(function(w,i){if(mw[i])mw[i].setAttribute('transform','translate('+f(w[0])+' '+f(w[1])+') rotate('+f(xr/r*57.3)+')')});
     setC(mp,P[0],P[1]);setC(mbp,B[0],B[1]);
     if(mdot)mdot.style.opacity=xr<2||xr>62?0:1;
@@ -115,11 +87,11 @@
   /* ---------- loop ---------- */
   var rm=window.matchMedia?matchMedia('(prefers-reduced-motion:reduce)'):{matches:false};
   var raf=0,vis=true,start=0;
-  function still(){deskDraw(svg.__rigP||0);printerDraw(5200,PRINT*.64);mbdDraw(32);mbdDot(32)}
+  function still(){deskDraw(svg.__rigP||0);printerDraw(5200,CYCLE*.55);mbdDraw(32);mbdDot(32)}
   function frame(now){
     raf=0;if(!vis||document.hidden||rm.matches)return;
     if(!start)start=now;var t=now-start;
-    printerDraw(t,t%CYCLE);
+    printerDraw(t,(t+CYCLE*.1)%CYCLE);
     var xr=-28+((t/9500)%1)*100;mbdDraw(xr);mbdDot(xr);
     raf=requestAnimationFrame(frame);
   }

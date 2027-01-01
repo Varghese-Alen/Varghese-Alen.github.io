@@ -1483,3 +1483,25 @@ main[data-page="about"] .ab-title{grid-row:1;align-self:end}
 
 /* The name in the header is drawn (tools/make_name.py in the hub). It takes the same room as the text did. */
 .topbar .brand svg{display:block;width:auto;height:.62em;margin:.29em 0}
+
+/* realistic desk: pictures of the products and the software on the screens. Lines here scale with the drawing. */
+.scene svg .d,.scene svg .k2,.scene svg .t2,.scene svg .msh2,.scene svg .gh3,.scene svg .flow2,.scene svg .tt,.scene svg .tb,.scene svg .tw,.scene svg .pin,.scene svg .pd,.scene svg .va,.scene svg .vb,.scene svg .pl1b,.scene svg .pl2b,.scene svg .pl3b,.scene svg .hatl,.scene svg .rl *{vector-effect:none}
+.scene svg .d{stroke:var(--ink);stroke-width:.16px;stroke-opacity:.8}
+.scene svg .k2{stroke:var(--ink);stroke-width:.3px;stroke-linejoin:round;stroke-linecap:round}
+.scene svg .t2{stroke:var(--ink);stroke-width:.13px;stroke-opacity:.35}
+.scene svg .msh2{stroke:var(--ink);stroke-width:.07px;stroke-opacity:.45}
+.scene svg .gh3{stroke:var(--ink);stroke-width:.16px;stroke-dasharray:.8 .6;stroke-opacity:.6}
+.scene svg .flow2{stroke:var(--ink);stroke-width:.17px;stroke-dasharray:1.6 .7;stroke-opacity:.75}
+.scene svg .tt{stroke:var(--ink);stroke-width:.2px;stroke-linejoin:round}.scene svg .tb{stroke:var(--ink);stroke-width:.2px;stroke-opacity:.3}.scene svg .tw{stroke:var(--ink);stroke-width:.9px;stroke-opacity:.55;stroke-linejoin:round}
+.scene svg .pin{stroke:var(--ink);stroke-width:.46px;stroke-linecap:round}.scene svg .pd{stroke:var(--ink);stroke-width:.3px;stroke-opacity:.8}
+.scene svg .va{stroke:var(--ink);stroke-width:.62px;stroke-linecap:round}.scene svg .vb{stroke:var(--bg);stroke-width:.28px;stroke-linecap:round}
+.scene svg .brd{fill:var(--brd)}.scene svg .hatl{stroke:var(--ink);stroke-width:.34px;stroke-opacity:.22}
+.scene svg .pl1b{stroke:var(--ink);stroke-width:.38px;stroke-linejoin:round}.scene svg .pl2b{stroke:var(--ink);stroke-width:.3px;stroke-dasharray:1.1 .6}.scene svg .pl3b{stroke:var(--ink);stroke-width:.34px;stroke-opacity:.45}
+.scene svg .rl .k{stroke-width:.42px}.scene svg .rl .k.m{stroke-width:.6px}.scene svg .rl .k.b{stroke-width:.9px}.scene svg .rl .t{stroke-width:.24px}.scene svg .rl .rod{stroke-width:1px}.scene svg .rl .jnt{stroke-width:.5px}.scene svg .rl .gh{stroke-width:.4px}.scene svg .rl .sel{stroke-width:.45px}
+.scene svg .win .k{stroke-width:.3px;vector-effect:none}
+.scene svg .pg{fill:rgba(var(--ink-rgb),.05)}
+.scene .ui{font-family:Lato,'Segoe UI',system-ui,sans-serif}
+.scene svg .bzl{fill:rgba(var(--ink-rgb),.34)}.scene svg .cam0{fill:var(--ink)}
+.scene svg .ky{stroke:var(--ink);stroke-width:.22px;vector-effect:none}.scene svg .zz{stroke:var(--ink);stroke-width:.34px;vector-effect:none;stroke-linejoin:round}.scene svg .led2{stroke:var(--ink);stroke-width:.9px;stroke-linecap:round;vector-effect:none;stroke-opacity:.7}
+.scene stop.g0{stop-color:var(--ink);stop-opacity:.02}.scene stop.g1{stop-color:var(--ink);stop-opacity:.1}.scene stop.g2{stop-color:var(--ink);stop-opacity:.2}.scene stop.g4{stop-color:var(--ink);stop-opacity:.68}.scene stop.g5{stop-color:var(--ink);stop-opacity:.9}
+:root{--brd:#2a2b28}:root[data-theme="light"]{--brd:#d3ccbf}
