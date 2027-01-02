@@ -1505,3 +1505,5 @@ main[data-page="about"] .ab-title{grid-row:1;align-self:end}
 .scene svg .ky{stroke:var(--ink);stroke-width:.22px;vector-effect:none}.scene svg .zz{stroke:var(--ink);stroke-width:.34px;vector-effect:none;stroke-linejoin:round}.scene svg .led2{stroke:var(--ink);stroke-width:.9px;stroke-linecap:round;vector-effect:none;stroke-opacity:.7}
 .scene stop.g0{stop-color:var(--ink);stop-opacity:.02}.scene stop.g1{stop-color:var(--ink);stop-opacity:.1}.scene stop.g2{stop-color:var(--ink);stop-opacity:.2}.scene stop.g4{stop-color:var(--ink);stop-opacity:.68}.scene stop.g5{stop-color:var(--ink);stop-opacity:.9}
 :root{--brd:#2a2b28}:root[data-theme="light"]{--brd:#d3ccbf}
+/* first name in the wordmark picks up the wine of the desk */
+.topbar .brand .first{stroke:#D08A9C}:root[data-theme="light"] .topbar .brand .first{stroke:#7A2F43}
